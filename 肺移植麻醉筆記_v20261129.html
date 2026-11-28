@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肺移植麻醉筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, exact — a ward reference card, not a brochure
+   IDEA: the OR anaesthesia record — a timed run of stages from induction to ICU handover
+   PICTURE: the perioperative stage strip at the top, each stage with its key number and source
+   COLOUR and TYPE: white / deep teal ink, one red for TGH, amber for unresolved; Noto Sans TC
+   LAYOUT: one reading column ≤ 820px, sticky search + section row, tables stack on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1416);--paper:light-dark(#f4f7f7,#161d20);--ink:light-dark(#142024,#e4ecee);
+--mut:light-dark(#566469,#9fb0b5);--rule:light-dark(#dde5e7,#2a363a);--rule2:light-dark(#8a9a9f,#6d8187);
+--acc:light-dark(#0b6e70,#4fc1c0);--tgh:light-dark(#b3122e,#ff7b8d);--cons:light-dark(#1f5aa6,#86b4ff);
+--tb:light-dark(#5b4a1e,#e2c77d);--tbbg:light-dark(#fbf5e4,#2a2414);--todo:light-dark(#8a5a00,#ffc85a);
+--todobg:light-dark(#fff3d6,#3a2c0c);--cf:light-dark(#a03a00,#ffa36b);--cfbg:light-dark(#fff0e6,#33200f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+header.top{background:var(--paper);border-bottom:1px solid var(--rule);padding:clamp(24px,4vw,48px) max(5vw,16px) 22px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;margin:0 0 10px;text-wrap:balance;font-weight:700}
+.meta{color:var(--mut);font-size:14px;margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;font-size:13px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--bg)}
+.strip li{padding:14px 12px 14px;border-right:1px solid var(--rule);position:relative}
+.strip li:last-child{border-right:0}
+.strip a{text-decoration:none;color:inherit;display:block}
+.strip .st{font-size:13px;color:var(--acc);font-weight:700;display:flex;gap:6px;align-items:baseline}
+.strip .st i{font-style:normal;font-size:12px;color:var(--mut);font-weight:500}
+.strip .big{font-size:15px;font-weight:700;line-height:1.35;margin:6px 0 4px}
+.strip .sm{font-size:13px;color:var(--mut);line-height:1.45}
+.strip li:hover{background:var(--paper)}
+@media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip li{border-bottom:1px solid var(--rule)}.strip li:nth-child(2n){border-right:0}.strip li:last-child{grid-column:1/-1}}
+@media(max-width:340px){.strip{grid-template-columns:1fr}.strip li{border-right:0}}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-direction:column;gap:8px;padding:10px max(5vw,16px) 8px;max-width:calc(820px + 10vw)}
+.search{display:flex;gap:8px;align-items:center}
+.search input{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.search input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.search button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--rule2);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.count{font-size:13px;color:var(--mut);white-space:nowrap}
+.secnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.secnav a{flex:none;font-size:13px;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap}
+.secnav a b{color:var(--acc);margin-right:4px}
+.secnav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}.secnav a.on b{color:var(--bg)}
+main{padding:8px max(5vw,16px) 80px}
+.sec{max-width:820px;margin:0 auto;padding-top:28px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.3;margin:28px 0 12px;padding-top:18px;border-top:2px solid var(--ink);display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 .n{color:var(--acc);font-variant-numeric:tabular-nums}
+h3{font-size:18.5px;line-height:1.4;margin:28px 0 8px}
+.sub.tb{background:var(--tbbg);border-radius:10px;padding:2px 16px 8px;margin:22px -16px}
+@media(max-width:600px){.sub.tb{margin:22px -8px;padding:2px 10px 8px}}
+p{margin:10px 0}ul,ol{padding-inline-start:1.4em;margin:8px 0}li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;line-height:1.3;padding:2px 7px;border-radius:4px;margin:0 3px;vertical-align:1px;white-space:nowrap;border:1px solid currentColor}
+.tag.tgh{color:var(--tgh)}.tag.cons{color:var(--cons)}.tag.tb{color:var(--tb)}.tag.non{color:var(--mut)}.tag.todo{color:var(--todo);background:var(--todobg)}
+.tag.tgh.tb{color:var(--tgh)}
+.cite{font-size:13px;font-weight:500;text-decoration:none;padding:0 4px;border-radius:4px;background:color-mix(in srgb,var(--acc) 10%,transparent);white-space:nowrap}
+.cite:hover{text-decoration:underline}
+.conflict{background:var(--cfbg);border-inline-start:4px solid var(--cf);padding:10px 14px;border-radius:0 8px 8px 0}
+.cf{color:var(--cf)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+th{text-align:start;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:top}
+tr:target td{background:var(--todobg)}
+figure.dia{margin:18px 0;padding:12px;border:1px solid var(--rule);border-radius:10px}
+figure.dia{overflow-x:auto}figure.dia svg{width:100%;min-width:620px;height:auto;display:block}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+code{overflow-wrap:anywhere}
+.hidden{display:none!important}
+li.chk{list-style:none;position:relative}li.chk::before{content:'';position:absolute;left:-1.4em;top:.42em;width:.9em;height:.9em;border:1.5px solid var(--rule2);border-radius:3px}
+mark{background:var(--todobg);color:inherit;border-radius:2px}
+.totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule2);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.empty{max-width:820px;margin:40px auto;color:var(--mut)}
+footer{max-width:820px;margin:0 auto;padding:24px max(5vw,16px) 60px;color:var(--mut);font-size:13px;border-top:1px solid var(--rule)}
+@media(max-width:600px){body{font-size:16px}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mut);font-size:12.5px;font-weight:700}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>肺臟移植麻醉 Protocol 筆記底稿：以 Toronto General Hospital (TGH) 為標準</h1>
+<p class="meta">第一版 · 2026-11-29 · 整理自 TGH 文獻、國際共識、Miller 10th、Slinger 2nd、Kaplan 7th</p>
+<div class="legend">
+<span><span class="tag tgh">TGH</span>Toronto 原始資料</span>
+<span><span class="tag cons">共識·TGH 共著</span>國際共識</span>
+<span><span class="tag tb">教科書</span>Miller / Slinger / Kaplan</span>
+<span><span class="tag todo">待確認</span>需科內決定</span>
+<span><span class="cite">T3</span>點代碼看文獻</span>
+</div>
+<ol class="strip" aria-label="術中各階段重點">
+<li><a href="#s2"><div class="st">術前<i>§2</i></div><div class="big">V/Q 決定先換哪側</div><div class="sm">不給鎮靜 premed <span class="cite">C1</span> <span class="cite">S1</span></div></a></li>
+<li><a href="#s4"><div class="st">誘導<i>§4</i></div><div class="big">外科與體外循環在旁</div><div class="sm">PH：ketamine / etomidate，NE、vasopressin <span class="cite">M1</span></div></a></li>
+<li><a href="#s6"><div class="st">單肺通氣<i>§6</i></div><div class="big">Vt &lt; 6 mL/kg PBW</div><div class="sm">P/F &lt; 80 且 PIP &gt; 35 → ECLS <span class="cite">C1</span></div></a></li>
+<li><a href="#s8"><div class="st">PA clamp<i>§8</i></div><div class="big">TEE 看 RV，給足時間</div><div class="sm">iNO 約 20 ppm 為 rescue <span class="cite">C1</span></div></a></li>
+<li><a href="#s7"><div class="st">ECMO<i>§7</i></div><div class="big">Central VA 首選</div><div class="sm">ACT 160–180 s <span class="cite">T3</span> <span class="cite">T5</span></div></a></li>
+<li><a href="#s9"><div class="st">再灌流<i>§9</i></div><div class="big">5–10 分鐘慢放</div><div class="sm">FiO2 初始 &lt; 40%、PEEP 5–10 <span class="cite">S1</span></div></a></li>
+<li><a href="#s12"><div class="st">關胸 / ICU<i>§12</i></div><div class="big">PV 流速 ≤ 100 cm/s</div><div class="sm">iNO 運送中不中斷 <span class="cite">S1</span> <span class="cite">C1</span></div></a></li>
+</ol>
+</div></header>
+<div class="bar"><div class="wrap">
+<div class="search"><input id="q" type="search" placeholder="搜尋：例如 iNO、DLT、ACT、硬膜外" aria-label="搜尋筆記"><button id="clr" type="button">清除</button><span class="count" id="cnt"></span></div>
+<nav class="secnav" id="nav" aria-label="章節"><a href="#s0"><b>0</b>使用說明與來源分級</a><a href="#s1"><b>1</b>TGH Lung Transplant Program</a><a href="#s2"><b>2</b>術前麻醉評估</a><a href="#s3"><b>3</b>OR 準備</a><a href="#s4"><b>4</b>麻醉誘導與呼吸道</a><a href="#s5"><b>5</b>術中監測</a><a href="#s6"><b>6</b>單肺通氣與通氣策略</a><a href="#s7"><b>7</b>術中 ECMO / CPB 策略</a><a href="#s8"><b>8</b>PA clamping 與右心衰竭處理</a><a href="#s9"><b>9</b>再灌流與 PGD 預防</a><a href="#s10"><b>10</b>輸液與輸血</a><a href="#s11"><b>11</b>止痛</a><a href="#s12"><b>12</b>手術結束與轉 ICU</a><a href="#s13"><b>13</b>特殊情況</a><a href="#s14"><b>14</b>北榮麻醉 protocol 骨架與 checklist</a><a href="#s15"><b>15</b>參考文獻</a></nav>
+</div></div>
+<main id="main">
+<section class="sec" id="s0"><h2><span class="n">0</span>使用說明與來源分級</h2><p><strong>重點先講：TGH 沒有公開的「麻醉科內部 protocol」全文。</strong> 本文件是把 Toronto 團隊（TGH / UHN / University of Toronto）已發表的研究與 review，加上 Toronto 作者參與撰寫的國際共識，逐條整理而成。每一條都標了來源代碼，代碼對照在第 15 節。</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>標籤</th>
+<th>意義</th>
+<th>可信度用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tag tgh">TGH</span></td>
+<td>Toronto 作者、Toronto 病人資料的原始研究或 review</td>
+<td>最接近 TGH 實際做法</td>
+</tr>
+<tr>
+<td><span class="tag cons">共識·TGH 共著</span></td>
+<td>國際共識，作者群包含 Toronto 成員（Slinger、Cypel）</td>
+<td>TGH 認可的通則，不等於 TGH 院內細節</td>
+</tr>
+<tr>
+<td><span class="tag non">非 TGH</span></td>
+<td>其他中心或共識，用來補 TGH 沒有發表的部分</td>
+<td>參考用</td>
+</tr>
+<tr>
+<td><span class="tag todo">待確認</span></td>
+<td>一般臨床常規，本次搜尋找不到文獻依據</td>
+<td>寫進本院 protocol 前需科內共識或 TGH 原文確認</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>新增標籤<span class="tag tb">教科書</span>：</strong> 來自你提供的教科書章節，引用格式為 [代碼 p.書頁碼]，例如 <a class="cite" href="#ref-M1">M1 p.1561</a>。Miller 第 49 章的第一作者 Peter Slinger 是 TGH 麻醉科，但這一章是一般胸腔麻醉教科書，不等於 TGH 院內 protocol。教科書與 TGH 文獻或共識不一致處，各節會並列並標「不一致」。</p>
+<p><strong>本次沒有讀到全文的兩篇 TGH 核心麻醉 review（付費牆）：</strong></p>
+<ul>
+<li><a class="cite" href="#ref-T1">T1</a> Sellers D, Cassar-Demajo W, Keshavjee S, Slinger P. <em>The Evolution of Anesthesia for Lung Transplantation.</em> J Cardiothorac Vasc Anesth 2017 — TGH 麻醉做法的演進史，最重要。</li>
+<li><a class="cite" href="#ref-T2">T2</a> Moreno Garijo J, Cypel M, McRae K, Machuca T, Cunningham V, Slinger P. <em>The Evolving Role of ECMO in Lung Transplantation: Implications for Anesthetic Management.</em> J Cardiothorac Vasc Anesth 2019 — TGH 術中 ECMO 的麻醉管理。</li>
+</ul>
+<p>建議透過北榮圖書館取得這兩篇，以及 <a class="cite" href="#ref-C1">C1</a>–<a class="cite" href="#ref-C5">C5</a> 的全文；拿到 PDF 後丟給我，我可以逐段核對並補進本文件。</p>
+<p><strong>數字讀法：</strong> 文中 PaO2/FiO2、ACT、ppm 等數字皆照原文；寫成本院 protocol 時，請另外標註本院的監測儀器與檢驗單位。</p></section>
+<section class="sec" id="s1"><h2><span class="n">1</span>TGH Lung Transplant Program：背景與整體流程</h2><p>TGH 是全球量最大的肺移植中心之一：2022/8–2024/9 兩年內做了 428 例，PGD grade 3（72 h）約 12–13%，術後 ECMO 約 5–6%<span class="tag tgh">TGH</span><a class="cite" href="#ref-T17">T17</a>。麻醉端要先理解的是：TGH 的麻醉做法是和外科、EVLP、器官保存策略綁在一起的。</p><div class="sub" id="s1-1"><h3>1.1 和麻醉直接相關的 TGH 特色</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>TGH 做法 / 數據</th>
+<th>對麻醉的影響</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>術中支持首選</td>
+<td>需要支持時以 central VA ECMO 取代 CPB；比較組 ECMO 對 CPB：呼吸器天數中位數 3 vs 7.5 天、ICU 5 vs 9.5 天、住院 19 vs 27 天、輸血較少</td>
+<td>麻醉要會 ECMO 下的通氣、抗凝、TEE 判讀</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T3">T3</a></td>
+</tr>
+<tr>
+<td>非常規使用 ECMO</td>
+<td>會用但不是每例都上；2007–2013 年間需要心肺支持者約 39.7%</td>
+<td>麻醉要會判斷「何時該上」</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T3">T3</a></td>
+</tr>
+<tr>
+<td>EVLP</td>
+<td>2011 年 NEJM 發表臨床 EVLP；近年約三成多的移植肺經過 EVLP</td>
+<td>移植時間可規劃、供肺可能比較 marginal</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T7">T7</a><a class="cite" href="#ref-T17">T17</a></td>
+</tr>
+<tr>
+<td>10°C 靜態保存</td>
+<td>夜間取得的肺放 10°C，最早 06:00 開刀；保存時間中位數約 12.5–14 小時，PGD3 5.7% vs 對照 9.3%</td>
+<td>夜間緊急刀變白天排程，可以好好做術前準備</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T8">T8</a></td>
+</tr>
+<tr>
+<td>敏感化病人</td>
+<td>crossmatch 陽性者做術中血漿置換（iTPE），占 16%</td>
+<td>出血較多（大量輸血 OR 1.9），要備血</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T9">T9</a></td>
+</tr>
+<tr>
+<td>ECMO bridge</td>
+<td>VV ECMO bridge 病人可直接拿原本的 VV 到開刀房使用，有需要再轉 central VA</td>
+<td>麻醉要清楚轉換條件</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T4">T4</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="conflict"><strong class="cf">不一致：供肺缺血時間。</strong> <span class="tag tb">教科書</span>寫「儘管保存技術進步，最好仍把缺血期限制在 4 小時」<a class="cite" href="#ref-M1">M1 p.1561</a>；TGH 的 10°C 保存試驗保存時間中位數約 12.5–14 小時，PGD3 並未增加<span class="tag tgh">TGH</span><a class="cite" href="#ref-T8">T8</a>。兩者情境不同：前者是傳統冰存的一般原則，後者是特定 10°C 保存流程。本院採哪一種保存方式，要和胸腔外科確認。</p>
+<p><strong><span class="tag tb">教科書</span>補充 <a class="cite" href="#ref-M1">M1 p.1561–1562</a>：</strong></p>
+<ul>
+<li>全球每年約 1500 例肺移植，受供者器官數量限制（此為教科書數字，可能已過時）。</li>
+<li>適應症依頻率：肺纖維化 &gt; COPD &gt; CF 與其他支氣管擴張 &gt; 原發性肺高壓。</li>
+<li>手術方式：單側、雙側序貫、心肺聯合、活體親屬肺葉移植。</li>
+<li>5 年存活率 50–60% 為基準；雙側通常優於單側，但高齡肺纖維化病人兩者無差別。</li>
+<li>術中 VA ECMO 正大幅取代 CPB（輸血較少、術後結果較好），此處引用的就是 TGH 的 Machuca 2015（即 <a class="cite" href="#ref-T3">T3</a>）；VV ECMO 越來越常用於術後呼吸支持。</li>
+</ul>
+<p><strong><span class="tag tb">教科書</span>供肺保存時間的其他說法（加入上方「不一致」比較）：</strong></p>
+<ul>
+<li>肺保存時間限制在 6–8 小時；缺血時間超過 330 分鐘時死亡風險快速上升 <a class="cite" href="#ref-K1">K1 p.981–982</a>。</li>
+<li>取出的肺以 4°C 保存運送 <a class="cite" href="#ref-S1">S1 p.773</a>。</li>
+<li>EVLP 的角色正在擴大，延長灌流時間可能讓移植手術時機更好安排 <a class="cite" href="#ref-S1">S1 p.775</a>。</li>
+</ul>
+<p><strong><span class="tag tb">教科書</span>供者管理（腦幹死）<a class="cite" href="#ref-S1">S1 p.773</a>：</strong> MAP &gt; 70 mmHg、HR 60–120、CVP 或 PAWP 6–10 mmHg；限制輸液、審慎用利尿劑；荷爾蒙治療（thyroxine、methylprednisolone、vasopressin）可增加可用器官；pressure-controlled 通氣加適當 PEEP，潮氣容積 6–8 mL/kg。取器官時供者全身 heparin、PA 灌注冷保存液並給 prostaglandin；切斷氣道前將肺膨到 10–20 cmH2O。DCD 供肺可耐受至少 1 小時熱缺血，結果與腦死供者相當 <a class="cite" href="#ref-S1">S1 p.775</a>。</p></div><div class="sub" id="s1-2"><h3>1.2 歷史脈絡（理解 TGH 為何這樣做）</h3><ul>
+<li>1983 年 Toronto Lung Transplant Group（Joel Cooper）做出第一例長期存活的肺移植。</li>
+<li>TGH 麻醉從早期依賴 CPB，逐步轉向 off-pump sequential BSLT 加上「需要時上 central VA ECMO」；TGH 麻醉科 McRae 在 2000 年就寫過「不應常規用 CPB」的立場文<span class="tag tgh">TGH</span><a class="cite" href="#ref-T22">T22</a>。完整演進見 <a class="cite" href="#ref-T1">T1</a>（未取得全文）。</li>
+<li>依上述發表推論，TGH 整體哲學是：<strong>保護移植肺優先</strong>、避免 CPB、需要支持時不拖延、把移植變成可規劃的手術。</li>
+</ul></div></section>
+<section class="sec" id="s2"><h2><span class="n">2</span>術前麻醉評估</h2><p>麻醉與重症醫師應參與候選人評估，重點是 PGD 風險與肺以外的器官風險<span class="tag cons">共識·TGH 共著</span><a class="cite" href="#ref-C1">C1</a>。手術當天，由當天的麻醉團隊親自訪視是必要的 <a class="cite" href="#ref-C1">C1</a>。</p><div class="sub" id="s2-1"><h3>2.1 疾病分群與麻醉重點</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>疾病</th>
+<th>麻醉重點</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COPD / 肺氣腫</td>
+<td>多數不需機械循環支持；通氣要避免 dynamic hyperinflation</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>限制性肺病（ILD/IPF）</td>
+<td>需要特殊通氣策略；較常需要 ECLS、手術較久</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>特發性肺動脈高壓（IPAH）</td>
+<td>預期 RV failure；完整監測、積極使用血管活性藥物、及時機械支持；越來越多中心會預先上 ECMO</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>囊狀纖維化（CF）</td>
+<td>盡量避免 CPB；有胸腔手術史（尤其 pleurodesis）者，出血、輸血、PGD、腎損傷風險上升</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>PAH（TGH 經驗）</td>
+<td>1997–2010 年 TGH PAH 病人術後 30 天死亡率從 24% 降到 6%；CTD-PAH 等待期死亡率高（34%）；需住院 bridge 的比例從 7% 升到 25%</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T10">T10</a></td>
+</tr>
+<tr>
+<td>二次移植</td>
+<td>TGH 資料：呼吸器天數 8 vs 2 天、ICU 14 vs 4 天</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T11">T11</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><span class="tag tb">教科書</span>各疾病的術中問題 <a class="cite" href="#ref-M1">M1 p.1562</a>：</strong></p>
+<ul>
+<li>肺氣腫：誘導時易因正壓通氣而低血壓。</li>
+<li>CF：濃稠分泌物難處理、不易通氣。</li>
+<li>原發性肺高壓：右心功能不良，誘導時可能循環崩潰。</li>
+<li>肺纖維化：OLV 耐受度差。</li>
+<li>LAM（lymphangioleiomyomatosis）：氣胸風險。</li>
+</ul>
+<p><strong><span class="tag tb">教科書</span>COPD 的右心 <a class="cite" href="#ref-M1">M1 p.1513</a>：</strong> 最多 50% 的 COPD 病人有 RV 功能不良；失能的 RV 不耐後負荷突然上升，例如從自發呼吸轉為控制通氣。</p>
+<p><strong><span class="tag tb">教科書</span>適應症與禁忌症：</strong> Box 49.15 整理自 ISHLT 2015 候選人選擇共識（Weill D, et al. J Heart Lung Transplant 2015;34:1）<a class="cite" href="#ref-M1">M1 p.1562</a>。麻醉相關的相對禁忌症包括：年齡 &gt; 70 歲、休克 / 呼吸器 / ECMO 等不穩定狀態、BMI &gt; 30 kg/m2、做過冠狀動脈支架或 PTCA 的 CAD。候選人選擇標準後來已有更新版，本院應以最新 ISHLT 共識為準<span class="tag todo">待確認</span>。</p></div><div class="sub" id="s2-2"><h3>2.2 心臟與其他器官</h3><ul>
+<li><strong>冠狀動脈：</strong> 大於 50 歲，或較年輕但風險高、有氧能力差、壓力測試陽性者，做 coronary angiography 與 carotid Doppler；可以的話移植前先做血管重建，同時處理也可接受 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li><strong>右心 / 肺高壓：</strong> 已知肺高壓且 RV 或 LV 功能不良者，做 RHC 和/或 cardiac MRI <a class="cite" href="#ref-C1">C1</a>。引導前要看過術前心臟超音，用來預判誘導風險與是否需要支持 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li><strong>LV 舒張功能：</strong> TGH 的 de Perrot 與 McRae 撰文討論 LV lusitropy 與 PGD 的關係<span class="tag tgh">TGH</span><a class="cite" href="#ref-T14">T14</a>（僅讀到標題，請取全文確認細節）。</li>
+<li><strong>腎臟：</strong> 術前分層 AKI 風險、建立 baseline creatinine/eGFR、擬定圓術期腎臟保護計畫（含腎毒性藥物時機）<a class="cite" href="#ref-C1">C1</a>。</li>
+<li><strong>衰弱 / 功能：</strong> 衰弱是獨立風險因子；用 6MWD、握力、SPPB 等評估，列名前先處理 <a class="cite" href="#ref-C1">C1</a>。</li>
+</ul></div><div class="sub" id="s2-3"><h3>2.3 ECMO bridge 病人</h3><ul>
+<li>非侵入式通氣已到極限仍有難治低血氧或高碳酸血症時，考慮 ECMO bridge；偏好清醒、已拔管的 awake ECMO；腎或肝衰竭、嚴重神經合併症或敗血症者避免 bridge <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>TGH：34 例僅用 VV ECMO bridge 的病人，58.8% 術中維持 VV、32.3% 轉 central VA、8.8% 用 CPB。轉 VA 的條件是全身低血壓、mPAP &gt; 40 mmHg，或判斷極可能發生<span class="tag tgh">TGH</span><a class="cite" href="#ref-T4">T4</a>。</li>
+<li>更細的術前 ECLS 決策，見 ISHLT 2026 共識 Part I（50 條建議）<span class="tag cons">共識·TGH 共著</span><a class="cite" href="#ref-C2">C2</a>（僅讀到摘要）。</li>
+</ul></div><div class="sub" id="s2-4"><h3>2.4 術前同意與用藥</h3><ul>
+<li>同意書應涵蓋：麻醉、中心靜脈導管 / PAC、TEE、硬膜外、導尿管、可能延長的呼吸器與 ICU 停留 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>不給鎮靜性 premedication（尤其需氧氣或有肺高壓者），以安撫取代 <a class="cite" href="#ref-C1">C1</a>。</li>
+</ul></div><div class="sub tb" id="s2-5"><h3>2.5 <span class="tag tb">教科書</span>術前麻醉評估重點（Slinger、Kaplan）</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五個重點</td>
+<td>① 疾病類型（阻塞性 / 限制性 / 化膿性）決定通氣設定；② PA 壓力決定不用 ECLS 完成的可能性；③ V/Q scan 決定哪側先耐受 PA clamp 與全肺切除；④ baseline ABG 定義術中可接受範圍；⑤ 心臟超音的 RV / LV 功能影響是否需 ECLS</td>
+<td><a class="cite" href="#ref-S1">S1 p.777</a></td>
+</tr>
+<tr>
+<td>心臟</td>
+<td>潛在缺血性心臟病與 RV 功能不良不少見，但非關鍵性 CAD 似乎不影響術後結果</td>
+<td><a class="cite" href="#ref-S1">S1 p.777</a></td>
+</tr>
+<tr>
+<td>心導管</td>
+<td>大於 40 歲與肺高壓者通常做左心導管，排除冠狀動脈病變或心內分流</td>
+<td><a class="cite" href="#ref-K1">K1 p.981</a></td>
+</tr>
+<tr>
+<td>未知的心內缺損</td>
+<td>嚴重肺高壓病人約四分之一，TEE 的發現（如未知的 ASD）會改變手術方式</td>
+<td><a class="cite" href="#ref-K1">K1 p.981</a></td>
+</tr>
+<tr>
+<td>評估已久者</td>
+<td>移植評估超過 9–12 個月要特別注意近況；活動度下降可能代表疾病惡化或 RV 惡化</td>
+<td><a class="cite" href="#ref-K1">K1 p.984</a></td>
+</tr>
+<tr>
+<td>功能儲備</td>
+<td>臥床、講話要停頓換氣的病人儲備極低，誘導時很可能血行動力不穩</td>
+<td><a class="cite" href="#ref-K1">K1 p.984</a></td>
+</tr>
+<tr>
+<td>呼吸道</td>
+<td>Scleroderma 病人可能張口小、頸部活動受限；看胸片有無氣胸、積液、過度膨脹</td>
+<td><a class="cite" href="#ref-K1">K1 p.985</a></td>
+</tr>
+<tr>
+<td>禁食</td>
+<td>肺移植都是緊急手術，多數要視為飽胃</td>
+<td><a class="cite" href="#ref-K1">K1 p.985</a></td>
+</tr>
+<tr>
+<td>入院後優化</td>
+<td>時間有限：胸腔物理治療清痰、支氣管擴張劑、引流明顯的胸腔積液或氣胸</td>
+<td><a class="cite" href="#ref-S1">S1 p.777</a></td>
+</tr>
+<tr>
+<td>Premedication</td>
+<td>免疫抑制藥、支氣管擴張劑、氧氣；不建議常規抗焦慮藥（可加重低血氧與高碳酸、惡化肺高壓與 RV failure）</td>
+<td><a class="cite" href="#ref-S1">S1 p.777</a>；<a class="cite" href="#ref-K1">K1 p.985</a></td>
+</tr>
+<tr>
+<td>敏感化（DSA）</td>
+<td>誘導後立即做血漿置換，在第一側移植肺再灌流前結束；最後一次置換後給 ATG（與 TGH iTPE <a class="cite" href="#ref-T9">T9</a> 方向一致）</td>
+<td><a class="cite" href="#ref-K1">K1 p.982</a></td>
+</tr>
+<tr>
+<td>候選人標準</td>
+<td>Table 47.2–3 整理自 ISHLT 2015 共識（Weill 2015）；絕對禁忌含 BMI &gt; 35，相對禁忌含年齡 &gt; 65、BMI &gt; 30、前次大範圍胸腔手術</td>
+<td><a class="cite" href="#ref-S1">S1 p.776</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="conflict"><strong class="cf">不一致：禁忌症年齡與 BMI。</strong> 相對禁忌的年齡，S1 寫 &gt; 65 歲 <a class="cite" href="#ref-S1">S1 p.776</a>、Miller 寫 &gt; 70 歲 <a class="cite" href="#ref-M1">M1 p.1562</a>、Kaplan 寫 &gt; 65 歲且功能儲備有限 <a class="cite" href="#ref-K1">K1 p.981</a>。BMI 即使引用同一份 ISHLT 2015 共識，兩本書的摘錄也不同。以最新 ISHLT 候選人共識為準<span class="tag todo">待確認</span>。</p></div></section>
+<section class="sec" id="s3"><h2><span class="n">3</span>OR 準備</h2><p>引導前就要把 ECMO、血品、外科與體外循環師就位；麻醉與外科先講好切口、植入順序與支持策略 <a class="cite" href="#ref-C1">C1</a>。</p><div class="sub" id="s3-1"><h3>3.1 Team brief（引導前）</h3><ul>
+<li>外科與麻醉先對齊：手術策略、切口（clamshell / 雙側前側開胸 / 胸骨正中）、先植入哪一側 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>引導前講好輸血策略並通知血庫 <a class="cite" href="#ref-C1">C1</a>。iTPE 病人出血較多，要多備血<span class="tag tgh">TGH</span><a class="cite" href="#ref-T9">T9</a>。</li>
+<li>外科與體外循環師引導時要「立即可到位」<a class="cite" href="#ref-C1">C1</a>。</li>
+<li>預留時間給困難管路、困難呼吸道與複雜手術；安排盡量縮短缺血時間 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>用設備與藥物 checklist <a class="cite" href="#ref-C1">C1</a>。</li>
+</ul></div><div class="sub" id="s3-2"><h3>3.2 監測與管路</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>建議</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本監測</td>
+<td>ECG、NIBP、SpO2、EtCO2、體溫</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>動脈導管</td>
+<td>每例都放，偏好右上肢</td>
+<td><a class="cite" href="#ref-C1">C1</a>；TGH 作者同樣建議右手（反映右側 brachiocephalic 供血）<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a></td>
+</tr>
+<tr>
+<td>SpO2</td>
+<td>兩手各一個，偵測 differential hypoxia；peripheral VA ECMO 時取右手、耳或鼻</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>；<a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>PAC</td>
+<td>用於 CVP、PA 壓力與中心靜脈管路</td>
+<td><a class="cite" href="#ref-C1">C1</a>（88% 同意）</td>
+</tr>
+<tr>
+<td>心輸出量 / ScvO2 / SvO2</td>
+<td>可能有用；不建議用 dynamic preload 指標引導輸液</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>TEE</td>
+<td>全程使用（見第 5 節）</td>
+<td><a class="cite" href="#ref-C1">C1</a><span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a></td>
+</tr>
+<tr>
+<td>麻醉深度</td>
+<td>應使用 depth-of-anesthesia 監測；end-tidal 揮發性藥物濃度可能不反映腦部濃度</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>NIRS</td>
+<td>可能有用；一系列 ECMO 啟動時 100% 有腦部去飽和，80% 可逆</td>
+<td><a class="cite" href="#ref-C1">C1</a>；<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a></td>
+</tr>
+<tr>
+<td>ABG</td>
+<td>頻繁 POC ABG，含電解質、Hb、血糖、iCa</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>凝血</td>
+<td>ACT 之外，ROTEM 與血小板功能檢測可輔助，尤其 bridge 病人</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a></td>
+</tr>
+<tr>
+<td>尿量</td>
+<td>可能有用</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+</tbody>
+</table></div></div><div class="sub" id="s3-3"><h3>3.3 ECMO 的實務提醒</h3><ul>
+<li>Ex ECLS 管路<strong>沒有輸液口</strong>，藥物、血品與輸液都要走自己的靜脈管路<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。</li>
+<li>出血不能直接回輸，要經 cell saver<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。</li>
+<li>ECMO 開始後 CVP 可能不可靠<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。</li>
+</ul></div><div class="sub" id="s3-4"><h3>3.4 其他準備</h3><ul>
+<li>保溫設備（尤其 off-pump）<a class="cite" href="#ref-C1">C1</a>。</li>
+<li>看過呼吸道解剖（必要時看 CT）並準備困難呼吸道 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>吸入性肺血管擴張劑（iNO）應可隨時啟動（20 ppm 為 rescue，見第 8 節）<a class="cite" href="#ref-C1">C1</a>。</li>
+<li>引導前是否先放股動靜脈管路以備緊急插管，以及是否先開始吸入性肺血管擴張劑，請依病人風險決定<span class="tag non">非 TGH</span><a class="cite" href="#ref-N3">N3</a>、TGH 做法<span class="tag todo">待確認</span>。</li>
+</ul></div><div class="sub tb" id="s3-5"><h3>3.5 <span class="tag tb">教科書</span>管路與設備細節</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周邊靜脈</td>
+<td>兩條大口徑（16 G，最好 14 G）或 9 Fr introducer；clamshell 時手臂懸吊，周邊 IV 常不可靠，改放頸內或頸外靜脈</td>
+<td><a class="cite" href="#ref-K1">K1 p.985</a></td>
+</tr>
+<tr>
+<td>動脈導管</td>
+<td>絕對需要；留一側股動脈不打管路，作為 CPB / ECMO 插管用；需 CPB 或 clamshell 手臂懸吊時，橈 / 肱動脈可能不反映中央主動脈壓，可考慮腋動脈</td>
+<td><a class="cite" href="#ref-K1">K1 p.985</a></td>
+</tr>
+<tr>
+<td>頸靜脈位置</td>
+<td>中心靜脈與 PAC 常放<strong>左</strong>頸內靜脈（超音導引），把右頸內靜脈留給 ECMO；術後可能需 VV ECMO 時尤其避免用右頸內靜脈</td>
+<td><a class="cite" href="#ref-S1">S1 p.780, 783</a></td>
+</tr>
+<tr>
+<td>PAC</td>
+<td>經頸內或頸外靜脈放置；用 TEE 確認尖端在主 PA；肺高壓病人在誘導、開始 OLV、PA clamp 時最有用；RVEF PAC 可評估 RV，但在明顯 TR 或位置不當時不準</td>
+<td><a class="cite" href="#ref-K1">K1 p.985</a></td>
+</tr>
+<tr>
+<td>誘導前中心靜脈</td>
+<td>肺血管疾病病人誘導前先放中心靜脈，方便給升壓劑 <a class="cite" href="#ref-S1">S1 p.778</a>；明顯肺高壓者誘導前放 PAC 可精準管理，但很多病人無法躺平或耐受 Trendelenburg <a class="cite" href="#ref-S1">S1 p.782</a></td>
+<td><a class="cite" href="#ref-S1">S1 p.778, 782</a></td>
+</tr>
+<tr>
+<td>誘導前股動靜脈插管</td>
+<td>PA 壓接近或超過體循環壓時，可考慮局部麻醉下先做股動靜脈插管，預備或緊急啟動 ECMO / CPB</td>
+<td><a class="cite" href="#ref-S1">S1 p.783</a></td>
+</tr>
+<tr>
+<td>呼吸器</td>
+<td>內部順應性低、有 pressure control；單側移植、自體肺高順應性者可能需第二台呼吸器做獨立肺通氣</td>
+<td><a class="cite" href="#ref-K1">K1 p.985</a></td>
+</tr>
+<tr>
+<td>支氣管鏡</td>
+<td>絕對需要；成人尺寸支氣管鏡視野與抽吸較好，但只能搭配 41 或 39 Fr DLT</td>
+<td><a class="cite" href="#ref-K1">K1 p.985</a></td>
+</tr>
+<tr>
+<td>其他</td>
+<td>連續 SvO2、快速輸液系統、保溫毯與輸液加溫器；BIS 可降低術中知覺；腦部血氧</td>
+<td><a class="cite" href="#ref-K1">K1 p.985</a>；<a class="cite" href="#ref-S1">S1 p.777</a></td>
+</tr>
+<tr>
+<td>局部麻醉</td>
+<td>放侵入性監測時足量局部麻醉；鎮靜藥極度審慎</td>
+<td><a class="cite" href="#ref-K1">K1 p.985</a></td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="sec" id="s4"><h2><span class="n">4</span>麻醉誘導與呼吸道</h2><p>誘導的唯一目標是血行動力穩定：慢、分次、多重監測下給藥，外科與體外循環師在旁 <a class="cite" href="#ref-C1">C1</a>。</p><div class="sub" id="s4-1"><h3>4.1 藥物選擇</h3><ul>
+<li>慢速、分次誘導，即時矯正血壓 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>肺通氣或肺血流無法確保時（如 CPB 或 ECMO 中），偏好 TIVA <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>吸入性麻醉藥對移植肺保護沒有臨床證實的優勢 <a class="cite" href="#ref-C1">C1</a>。TGH 的大鼠模型顯示 sevoflurane 可減輕缺血再灌流損傷，但只是動物實驗<span class="tag tgh">TGH</span><a class="cite" href="#ref-T18">T18</a>。</li>
+<li>具體藥物與劑量（例如 etomidate / ketamine / propofol 的選擇）本次未找到 TGH 公開資料<span class="tag todo">待確認</span>，可能在 <a class="cite" href="#ref-T1">T1</a> 內。</li>
+</ul></div><div class="sub" id="s4-2"><h3>4.2 肺高壓病人的誘導</h3><ul>
+<li>嚴格避免低血壓（肺高壓合併 RV 功能不良者）<a class="cite" href="#ref-C1">C1</a>。</li>
+<li>升壓劑首選 norepinephrine 與 vasopressin <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>避免低血氧、高碳酸、酸中毒、低體溫 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>發生循環崩潰時，就是緊急上 ECLS 的時機；TGH 外科團隊對緊急胸腔狀況使用 CPB / ECLS 有專文<span class="tag tgh">TGH</span><a class="cite" href="#ref-T23">T23</a>（僅讀到標題）。</li>
+</ul></div><div class="sub" id="s4-3"><h3>4.3 呼吸道與肺隔離</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>情境</th>
+<th>建議</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一般</td>
+<td>DLT 為首選，bronchial blocker 為備援</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>DLT vs blocker 證據</td>
+<td>TGH RCT（胸腔手術，非移植）：DLT 隔離最快；Uniblocker 術中重新定位 50%；EZ-blocker 最常 &gt; 2 次重新定位</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T16">T16</a></td>
+</tr>
+<tr>
+<td>位置確認</td>
+<td>OLV 前用支氣管鏡確認並固定</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>CF / 支氣管擴張</td>
+<td>先放單腔管做分泌物清除，再換 DLT（72% 同意）；全程積極清痰</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>COPD</td>
+<td>面罩通氣即可能造成 dynamic hyperinflation；處理順序：斷開呼吸器、調整姿勢、輸液、升壓劑</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>氣胸</td>
+<td>初始通氣後或放置中心靜脈管後，留意氣胸</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>限制性肺病</td>
+<td>需要較高壓力、較高 PEEP、較高 I:E</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>CF 通氣</td>
+<td>用較高壓力與較大潮氣容積過度通氣，以 pH 而非 PaCO2 為目標</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+</tbody>
+</table></div></div><div class="sub tb" id="s4-4"><h3>4.4 <span class="tag tb">教科書</span>補充：Miller 第 49 章</h3><p>這一節部分回答了 4.1 的「誘導藥物待確認」，但教科書講的是「肺疾病引起的肺高壓病人做胸腔手術」，不是肺移植專屬劑量。</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>教科書內容</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>維持麻醉</td>
+<td>肺移植主要用靜脈輸注，因為常需打開呼吸道抽痰、做支氣管鏡，吸入藥濃度不穩（與 <a class="cite" href="#ref-C1">C1</a> 偏好 TIVA 一致）</td>
+<td><a class="cite" href="#ref-M1">M1 p.1561</a></td>
+</tr>
+<tr>
+<td>肺高壓誘導藥</td>
+<td>Ketamine 或 etomidate 可用於肺疾病引起的肺高壓；ketamine 不會加重肺高壓；propofol 與吸入藥會降 SVR</td>
+<td><a class="cite" href="#ref-M1">M1 p.1510–1511</a></td>
+</tr>
+<tr>
+<td>升壓劑</td>
+<td>用 phenylephrine、norepinephrine 維持體壓高於肺壓；vasopressin 可升收縮壓而不影響 PA 壓（體外實驗中 vasopressin 不收縮肺動脈）</td>
+<td><a class="cite" href="#ref-M1">M1 p.1510–1511</a></td>
+</tr>
+<tr>
+<td>強心劑</td>
+<td>Dobutamine、milrinone 對左心疾病引起的肺高壓可能有幫助，但可能降低血管張力、造成心搏過速，使肺疾病引起的肺高壓惡化</td>
+<td><a class="cite" href="#ref-M1">M1 p.1510</a></td>
+</tr>
+<tr>
+<td>N2O</td>
+<td>常規避免：會升高肺高壓病人的 PA 壓、抑制 HPV</td>
+<td><a class="cite" href="#ref-M1">M1 p.1538</a></td>
+</tr>
+<tr>
+<td>COPD 誘導</td>
+<td>嚴重 flow limitation 病人，連誘導時的 bag-mask 手動通氣都可能因 dynamic hyperinflation 造成低血壓；有停止正壓通氣後才復甦的「Lazarus」例子</td>
+<td><a class="cite" href="#ref-M1">M1 p.1514</a></td>
+</tr>
+<tr>
+<td>Auto-PEEP</td>
+<td>與潮氣容積成正比、與呼氣時間成反比；一般麻醉呼吸器的壓力計測不到，需用 end-expiratory flow interruption 測量</td>
+<td><a class="cite" href="#ref-M1">M1 p.1514</a></td>
+</tr>
+<tr>
+<td>呼吸道工具</td>
+<td>最常用 DLT：可直接、持續地對兩側肺抽痰、給氧，並檢查支氣管吻合</td>
+<td><a class="cite" href="#ref-M1">M1 p.1561</a></td>
+</tr>
+<tr>
+<td>CF / 多痰</td>
+<td>誘導時先用單腔管做分段支氣管沖洗，再換 DLT（與 <a class="cite" href="#ref-C1">C1</a> 一致）</td>
+<td><a class="cite" href="#ref-M1">M1 p.1561</a></td>
+</tr>
+<tr>
+<td>CF 通氣</td>
+<td>吸、呼氣阻力都增加，可用「慢吸氣、高呼吸道壓」通氣；因順應性極低，只要避免 air trapping，血行動力影響小（引 Robinson 1994）</td>
+<td><a class="cite" href="#ref-M1">M1 p.1562</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="conflict"><strong class="cf">不一致 / 待確認：DLT 哪一側。</strong> Box 49.8 把「左肺移植」列為使用右側 DLT 的常見臨床做法，但註明前提是氣管支氣管解剖正常，且有些醫師所有左側手術都用右側 DLT <a class="cite" href="#ref-M1">M1 p.1526</a>。雙側移植兩側都會做吻合，用左或右 DLT，本次未找到 TGH 資料，需科內決定。</p></div><div class="sub tb" id="s4-5"><h3>4.5 <span class="tag tb">教科書</span>誘導與維持：Slinger 與 Kaplan</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>Slinger（S1）</th>
+<th>Kaplan（K1）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>崩潰原因</td>
+<td>藥物造成血管擴張與負性收縮力、正壓通氣與 PEEP 使靜脈回流減少、低通氣高碳酸使 PVR 上升引發 RV failure [p.778]</td>
+<td>藥物抑制心肌、後負荷上升、急性 RV 擴張造成缺血 [p.986]</td>
+</tr>
+<tr>
+<td>三個原則</td>
+<td>—</td>
+<td>Box 25.8：保護呼吸道、避免心肌抑制與 RV 後負荷上升、避免肺過度膨脹 [p.985–986]</td>
+</tr>
+<tr>
+<td>一般病人</td>
+<td>充分 preoxygenation [p.778]</td>
+<td>飽胃視之；RSI：etomidate 0.2–0.3 mg/kg、fentanyl 最多 10 µg/kg、succinylcholine，通常可耐受；已知呼吸道異常者清醒插管 [p.985]</td>
+</tr>
+<tr>
+<td>嚴重 RV 功能不良 / 肺高壓</td>
+<td>嚴重者 ketamine 可能較合適，誘導前先開血管活性藥輸注；有誘導前用吸入性肺血管擴張劑與先上 ECLS 的報告；準備緊急 CPB [p.778]。Case：「心臟式」誘導（以 narcotics 與 benzodiazepines 為主）；RV 功能不良者可能不耐傳統 RSI；有人用 etomidate + succinylcholine；偏好不帶全身血管擴張的強心劑 [p.783]</td>
+<td>上述 RSI 可能造成嚴重不穩；改慢速、高劑量 narcotic 誘導，持續 cricoid pressure 下通氣；考慮誘導前先開強心劑 [p.986]</td>
+</tr>
+<tr>
+<td>PH 誘導目標</td>
+<td>避免 RV 前負荷急增、維持 RV 灌流（避免低血壓）、維持窦性心律與正性變時、必要時強心劑、避免低血氧高碳酸酸血 [p.778]</td>
+<td>避免心肌抑制劑；麻醉太淺、低血氧高碳酸、代謝性酸中毒、胸內壓上升都會增加 RV 後負荷 [p.986]</td>
+</tr>
+<tr>
+<td>阻塞性疾病</td>
+<td>給足呼氣時間、不加 PEEP；過度手動通氣可造成「pulmonary tamponade」，處理是斷開呼吸迴路讓氣體呼出 [p.778]</td>
+<td>小潮氣容積、低呼吸率、允許高碳酸；低血壓時斷開呼吸器，若是過度膨脹造成，10–30 秒內血壓回升 [p.986]；亦可斷開 30 秒測試 [p.983]</td>
+</tr>
+<tr>
+<td>限制性疾病</td>
+<td>需較高壓力與 PEEP，採類似 ALI 的通氣策略 [p.778]</td>
+<td>肺泡或纖維化肺需高膨脹壓者，開始正壓通氣時可能氣胸；SaO2 驟降、通氣困難、難治低血壓時懷疑 tension pneumothorax [p.986]</td>
+</tr>
+<tr>
+<td>化膿性疾病</td>
+<td>插管後徹底支氣管沖洗；沖洗液送微生物培養指引抗生素 [p.778–779]</td>
+<td>化膿性疾病者，供肺進場前麻醉科以稀釋 iodophor 沖洗氣管與支氣管 [p.983]</td>
+</tr>
+<tr>
+<td>維持麻醉</td>
+<td>吸入或靜脈皆可；避免 N2O（可能升高 PVR）[p.779]</td>
+<td>中等劑量 narcotic（fentanyl 5–15 µg/kg 或同等）加低劑量吸入藥；嚴重 RV 功能不良者可能需純 narcotic；不用 N2O [p.986]</td>
+</tr>
+</tbody>
+</table></div>
+<p class="conflict"><strong class="cf">不一致：維持麻醉用吸入藥還是 TIVA。</strong> <a class="cite" href="#ref-C1">C1</a> 在通氣或肺血流無法確保時偏好 TIVA；Miller 寫肺移植主要用靜脈輸注 <a class="cite" href="#ref-M1">M1 p.1561</a>；Slinger 寫兩者皆可 <a class="cite" href="#ref-S1">S1 p.779</a>；Kaplan 建議 narcotic 加低劑量吸入藥 <a class="cite" href="#ref-K1">K1 p.986</a>。共同點是：ECMO / CPB 中採 TIVA、不用 N2O。</p>
+<p><strong>DLT 哪一側（更新）：</strong> Slinger 寫偏好<strong>左側</strong> DLT，右側 DLT 可能干擾右側支氣管吻合 <a class="cite" href="#ref-S1">S1 p.779</a>；Kaplan 寫左側 DLT 幾乎適用於所有肺移植，<strong>包括左肺移植</strong>（Fig. 25.7）<a class="cite" href="#ref-K1">K1 p.985</a>；case discussion 也寫絕大多數病人用左側 DLT <a class="cite" href="#ref-S1">S1 p.783</a>。Miller Box 49.8 則把左肺移植列為用右側 DLT 的常見做法 <a class="cite" href="#ref-M1">M1 p.1526</a>。<strong>肺移植專章的兩本書都主張左側 DLT。</strong> Bronchial blocker 在剔除肺門時較易移位，無法抽吸、無法對非通氣側給 CPAP，也不能分側通氣 <a class="cite" href="#ref-S1">S1 p.783</a>；雙側移植換側時 blocker 需在支氣管鏡下重新定位 <a class="cite" href="#ref-S1">S1 p.779</a>。</p></div></section>
+<section class="sec" id="s5"><h2><span class="n">5</span>術中監測：TEE 各階段必看項目</h2><p>TEE 是肺移植中決定「要不要上 ECMO」與「吻合有沒有問題」的主要工具 <a class="cite" href="#ref-C1">C1</a>。下表依手術階段整理，可直接做成 TEE 檢查表。</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>階段</th>
+<th>必看項目</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引導後 baseline</td>
+<td>完整初始檢查、找新發現；RV 大小與功能（目視定性評估即可）；三尖瓣；LV 功能與區域壁運動；二尖瓣、主動脈瓣、主動脈、心包</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>肺壓估計</td>
+<td>有 TR 或 PR 時用 Doppler 估 PA 壓；其他 echo 估肺壓方法在此情境未驗證</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>PFO</td>
+<td>一定要找：右心壓力變化會造成分流與低血氧</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>PA clamp 後</td>
+<td>RV 功能與對強心劑的反應，用來決定 ECMO / CPB；先給足夠時間觀察再判斷</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>ECMO 插管</td>
+<td>確認股靜脈或周邊 cannula 位置；dual-lumen（Avalon）cannula 的引導與確認；VV 引流端在 RA、剛過 SVC/RA 交界</td>
+<td><a class="cite" href="#ref-C1">C1</a>；<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a></td>
+</tr>
+<tr>
+<td>ECMO 運作中</td>
+<td>評估 ECMO 功能異常或合併症；PA-LA 支持時 LV 的耐受度</td>
+<td><a class="cite" href="#ref-C1">C1</a>；<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a></td>
+</tr>
+<tr>
+<td>再灌流後</td>
+<td>RV 功能；PA 吻合是否通暢；肺靜脈是否狹窄</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>血管異常不確定時</td>
+<td>TEE 配合外科直接接觸式超音</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>離開 OR 前</td>
+<td>再次評估血管吻合</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><span class="tag tb">教科書</span>補充：</strong> TEE 可即時監測心肌功能與前負荷；肺移植列為胸腔手術中 TEE 的適應症之一。未診斷的 PFO 發生分流反轉，是胸腔手術低血氧的罕見原因 <a class="cite" href="#ref-M1">M1 p.1521</a>。肺移植病人通常同時使用動脈導管、肺動脈導管與 TEE <a class="cite" href="#ref-M1">M1 p.1561</a>。</p>
+<p><strong><span class="tag tb">教科書</span>PAC 判讀 <a class="cite" href="#ref-M1">M1 p.1510</a>：</strong> PA 壓上升幾乎都是壞兆頭；PA 壓下降可能是肺血管擴張（好），也可能是 RV 即將失代償（非常壞）。所以 PA 壓要和心輸出量或 SvO2 一起看，並用 TEE 輔助評估右心。</p><div class="sub tb" id="s5-1"><h3>5.1 <span class="tag tb">教科書</span>吻合評估的定量標準</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>可接受</th>
+<th>懷疑阻塞</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>肺靜脈吻合直徑</td>
+<td>&gt; 0.5 cm；2D 直徑至少 0.5 cm 且 color Doppler 有血流</td>
+<td>—</td>
+<td><a class="cite" href="#ref-S1">S1 p.785</a>；<a class="cite" href="#ref-K1">K1 p.987</a></td>
+</tr>
+<tr>
+<td>肺靜脈 PW Doppler 峰值流速</td>
+<td>≤ 100 cm/s（Kaplan：&lt; 100 cm/s）</td>
+<td>&gt; 100–170 cm/s 令人擔心，關胸前要和外科討論</td>
+<td><a class="cite" href="#ref-S1">S1 p.785</a>；<a class="cite" href="#ref-K1">K1 p.987</a></td>
+</tr>
+<tr>
+<td>PA 吻合直徑</td>
+<td>&gt; 1 cm</td>
+<td>PA 壓在再灌流後未下降時懷疑 PA 吻合阻塞</td>
+<td><a class="cite" href="#ref-K1">K1 p.987–988</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>量測注意事項：</strong></p>
+<ul>
+<li>要在<strong>兩側肺都有灌流</strong>時量；一側 PA 夹住時全部心輸出量經過一側肺，會誇大流速與壓力梯度 <a class="cite" href="#ref-K1">K1 p.987–988</a>。</li>
+<li>Doppler 角度未對齊會<strong>低估</strong>真正峰值流速 <a class="cite" href="#ref-K1">K1 p.987</a>；但 Slinger 提醒 TEE 也可能<strong>高估</strong>肺靜脈峰值流速，判讀要小心 <a class="cite" href="#ref-S1">S1 p.777</a>。</li>
+<li>明顯的肺靜脈吻合狹窄在左側較常見，可造成肺靜脈鬱血與移植肺衰竭 <a class="cite" href="#ref-S1">S1 p.777</a>。</li>
+<li>左 PA 吻合用 TEE 通常較難看清；可由外科在吻合兩側插針、或把 PAC 推過吻合來測壓力梯度 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>肺靜脈阻塞的表現：移植肺持續急性肺水腫；TEE 見開口狹窄、亂流高速、失去正常相位波形 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+</ul>
+<p><strong>其他 TEE 用途：</strong></p>
+<ul>
+<li>判斷前負荷與容量狀態比 PAC 準確；快速診斷 PA clamp 後 RV 功能、LV 功能不良、氣體栓塞 <a class="cite" href="#ref-S1">S1 p.777</a>。</li>
+<li>ECMO 中協助 cannula 定位，以及低流量時區分低血容與 cannula 阻塞 <a class="cite" href="#ref-S1">S1 p.778</a>。</li>
+<li>肺高壓合併 RV 肥厚者，移植後 RV 後負荷驟降，偶有動態 RVOT 阻塞，可用 TEE 確診 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>再灌流後血行動力不穩：鑑別 RV 惡化、LV 缺血、空氣栓塞 <a class="cite" href="#ref-S1">S1 p.784</a>。</li>
+</ul></div><div class="sub tb" id="s5-2"><h3>5.2 <span class="tag tgh tb">教科書·TGH 作者</span>Meineri：肺移植 TEE</h3><p>作者 Meineri 在該章標示的機構是 TGH 麻醉科 <a class="cite" href="#ref-S2">S2 p.483</a>，是目前最接近 TGH 實際 TEE 做法的文字來源。</p>
+<p><strong>定位：</strong> TEE 在肺移植是許多中心的標準做法，但現行指引未特別列為適應症；可歸在「開心手術」類別，舊版 ASE 指引列為 Category II。對病人預後的影響不明 <a class="cite" href="#ref-S2">S2 p.483, 495</a>。有作者認為簡化、重點式的 TEE 檢查可能就足夠 <a class="cite" href="#ref-S2">S2 p.484</a>。</p>
+<p><strong>各階段重點（Table 30.4）<a class="cite" href="#ref-S2">S2 p.495</a>：</strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>階段</th>
+<th>看什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>誘導後</td>
+<td>TR 與 RVSP；肺靜脈；LV、RV 功能；心房中隔（排除 PFO 與心內分流）</td>
+</tr>
+<tr>
+<td>剔除自體肺</td>
+<td>LV、RV 充填與功能</td>
+</tr>
+<tr>
+<td>PA clamp</td>
+<td>RV 功能</td>
+</tr>
+<tr>
+<td>移植肺再灌流</td>
+<td>心內空氣、LV 功能</td>
+</tr>
+<tr>
+<td>植入後</td>
+<td>TR 與 RVSP；RV、LV 功能；四條肺靜脈與 PA：排除狹窄 / 血栓</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>操作與時機 <a class="cite" href="#ref-S2">S2 p.495–496</a>：</strong></p>
+<ul>
+<li>插管時就放 TEE probe，可即時診斷誘導後常見的血行動力不穩。</li>
+<li>誘導後盡快做完 baseline：划刀後長時間電燒會造成假影，影像很難判讀。</li>
+<li>先確認術前發現（評估到手術可能隔很久），特別注意 RV 功能與心內分流。</li>
+<li><strong>唯一直接禁忌：scleroderma</strong>：最多 30% 合併食道狹窄 <a class="cite" href="#ref-S2">S2 p.495</a>。</li>
+</ul>
+<p><strong>各階段的事件 <a class="cite" href="#ref-S2">S2 p.495–497</a>：</strong></p>
+<ul>
+<li><strong>PFO</strong>：PA clamp 使 RV 壓力驟升、傳到 RA，小 PFO 可能反轉成右向左分流而低血氧；外科可能改用 CPB 順便修補 PFO。</li>
+<li><strong>ECMO cannula</strong>：周邊動脈 cannula 通常看不到，但 TEE 對長靜脈 cannula 定位關鍵，尤其頸靜脈 Avalon；移位會使靜脈回流不足。移植病人在 baseline（及 CPB 後仍需要時）要評估靜脈 cannula 位置與通暢。</li>
+<li><strong>剔除自體肺</strong>：心臟受壓、大血管扭曲可造成低血壓；TEE 可快速排除其他原因，也看得到心房被手壓。</li>
+<li><strong>PA clamp</strong>：TEE 對即時 RV 功能非常敏感，手動試夾後可早期發現 RV failure，及時上 CPB 避免循環崩潰。</li>
+<li><strong>再灌流</strong>：放開吻合時低血壓與心室衰竭不少見；TEE 常看到移植肺的氣泡衝入 LV。冠狀動脈空氣栓塞、低體溫、保存液代謝物可造成嚴重 LV failure。</li>
+<li><strong>CPB 脫離後</strong>：可能動態 LVOT 阻塞；case discussion 的處理為給水、避免強心劑、短效 β 阻斷劑、升壓劑 <a class="cite" href="#ref-S2">S2 p.496, 501</a>。</li>
+<li><strong>Protamine 後</strong>：曾有嚴重肺高壓與 RV failure，要用 TEE 監測 RV。</li>
+<li><strong>再灌流後</strong>：重做完整檢查；RV 功能未改善與預後不良相關；<strong>所有肺靜脈與 PA 的影像與流速是必做的</strong>，需進階 TEE 技術 <a class="cite" href="#ref-S2">S2 p.497</a>。</li>
+</ul>
+<p><strong>吻合怎麼看 <a class="cite" href="#ref-S2">S2 p.497–498</a>：</strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>血管</th>
+<th>切面</th>
+<th>重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主 PA 近端</td>
+<td>ME RV inflow-outflow</td>
+<td>量近端直徑</td>
+</tr>
+<tr>
+<td>PA 分叉與 RPA</td>
+<td>ME Asc Ao SAX</td>
+<td>吻合直徑、層流 vs 亂流；LPA 常被左主支氣管擋住而看不到</td>
+</tr>
+<tr>
+<td>PA 長軸、分叉、RPA</td>
+<td>UE Ao arch SAX</td>
+<td>Doppler 最好對齊，可量 PA 流速</td>
+</tr>
+<tr>
+<td>LUPV</td>
+<td>ME 2C，稍微後拉</td>
+<td>在左心耳正上方；最容易看</td>
+</tr>
+<tr>
+<td>LLPV</td>
+<td>從 LUPV 切面前推 1–2 cm</td>
+<td>較難看，常與 LUPV 匯成共同血管</td>
+</tr>
+<tr>
+<td>RUPV</td>
+<td>往右轉</td>
+<td>在 SVC 正上方進入 LA</td>
+</tr>
+<tr>
+<td>RLPV</td>
+<td>前推並稍往右轉</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>狹窄定義：</strong> 肺靜脈直徑 &lt; 5 mm、峰值收縮期流速 &gt; 1 m/s（與 5.1 的 S1、K1 標準一致）<a class="cite" href="#ref-S2">S2 p.498</a>。</li>
+<li><strong>發生率：</strong> PA 狹窄約 7%、肺靜脈狹窄約 10% <a class="cite" href="#ref-S2">S2 p.498</a>。</li>
+<li><strong>看不清時：</strong> LPA 看不到或影像不佳時用心包 / epicardial echo；肺靜脈狹窄與血栓的金標準仍是血管攝影 <a class="cite" href="#ref-S2">S2 p.497–498</a>。</li>
+</ul>
+<p><strong>RV 定量（章內一般說明，非移植專用）<a class="cite" href="#ref-S2">S2 p.492</a>：</strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>指標</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RVEDA / LVEDA</td>
+<td>正常 &lt; 0.6；&gt; 1 為嚴重 RV 擴大</td>
+</tr>
+<tr>
+<td>RV free wall 厚度</td>
+<td>舒張末期 &gt; 5 mm 為 RV 肥厚</td>
+</tr>
+<tr>
+<td>LV eccentricity index</td>
+<td>&gt; 1（D 形 LV）代表嚴重 RV 擴大</td>
+</tr>
+<tr>
+<td>RV free wall strain</td>
+<td>正常 &gt; 20%</td>
+</tr>
+<tr>
+<td>TAPSE</td>
+<td>正常 1.5–2.0 cm；&lt; 1.5 在心衰病人預後差；但 TEE 很難準確量測</td>
+</tr>
+</tbody>
+</table></div>
+<p>TR 嚴重度不等於 RV 功能不良的嚴重度：RV 衰竭時無法產生壓力，大而亂流的 TR 可能變成低流速層流 <a class="cite" href="#ref-S2">S2 p.492</a>。</p>
+<p><strong>實務提醒：</strong> 肺靜脈 / PA 吻合的定量標準已由教科書補上，見 5.1。</p></div></section>
+<section class="sec" id="s6"><h2><span class="n">6</span>單肺通氣與通氣策略</h2><p>原則：用能維持氣體交換的最低壓力與潮氣容積；優化後仍酸中毒、低血氧或 SvO2 低，就早上 ECLS，不硬撞 <a class="cite" href="#ref-C1">C1</a>。</p><div class="sub" id="s6-1"><h3>6.1 數字目標</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>參數</th>
+<th>目標 / 上限</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>潮氣容積（移植肺）</td>
+<td>&lt; 6 mL/kg PBW；要考慮供者體型與移植肺大小，尤其 undersized graft</td>
+<td><a class="cite" href="#ref-C1">C1</a> 5.11</td>
+</tr>
+<tr>
+<td>絕對上限（各階段）</td>
+<td>潮氣容積不超過 8 mL/kg、吸氣壓不超過 25 cmH2O（供者、EVLP、術後通用）</td>
+<td><a class="cite" href="#ref-C1">C1</a> 第 3 節</td>
+</tr>
+<tr>
+<td>PEEP</td>
+<td>適當 PEEP 加 recruitment；要考慮 PEEP 對 PVR 與 RV 的影響；可參考 driving pressure、stress index</td>
+<td><a class="cite" href="#ref-C1">C1</a> 5.11</td>
+</tr>
+<tr>
+<td>模式</td>
+<td>VC 與 PC 皆可，PC 可能較有利</td>
+<td><a class="cite" href="#ref-C1">C1</a> 5.11</td>
+</tr>
+<tr>
+<td>FiO2</td>
+<td>盡量低；SpO2 &gt; 90%、PaO2 &gt; 60 mmHg，同時維持氧氣輸送</td>
+<td><a class="cite" href="#ref-C1">C1</a> 5.11</td>
+</tr>
+<tr>
+<td>PaCO2（肺高壓者）</td>
+<td>在 CO2 排除沒問題的前提下，輕度過度通氣 30–35 mmHg 可降 PVR</td>
+<td><a class="cite" href="#ref-C1">C1</a> 5.7</td>
+</tr>
+<tr>
+<td>ECMO 中的通氣</td>
+<td>低潮氣容積、低呼吸率、PEEP 5–10</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a></td>
+</tr>
+</tbody>
+</table></div></div><div class="sub" id="s6-2"><h3>6.2 OLV 低血氧的處理順序</h3><ol>
+<li>再確認 DLT 位置、清除分泌物 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>優化 OLV 設定，把吸入性肺血管擴張劑送到通氣中的那一側肺 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>優化血行動力與心輸出量（見第 8 節）<a class="cite" href="#ref-C1">C1</a>。</li>
+<li>仍持續低血氧、酸中毒或 SvO2 低 → 早上 ECLS <a class="cite" href="#ref-C1">C1</a>。參考門檻：FiO2 1.0 下 PaO2/FiO2 &lt; 80 mmHg 且 PIP &gt; 35 cmH2O，或無法做保護性通氣 <a class="cite" href="#ref-C1">C1</a> 5.8。</li>
+</ol></div><div class="sub" id="s6-3"><h3>6.3 疾病別重點（從第 4 節摘要）</h3><ul>
+<li>COPD：避免 dynamic hyperinflation，延長呼氣時間 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>ILD：較高壓力、PEEP、I:E <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>CF：以 pH 為目標過度通氣 <a class="cite" href="#ref-C1">C1</a>。</li>
+</ul></div><div class="sub tb" id="s6-4"><h3>6.4 <span class="tag tb">教科書</span>OLV 通氣設定（Miller Table 49.9）</h3><p>這是一般胸腔手術的 OLV 建議，不是肺移植專用；表中只有「模式」一列直接提到肺移植。</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>參數</th>
+<th>建議</th>
+<th>例外 / 限制</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>潮氣容積</td>
+<td>5–6 mL/kg IBW（Key points 寫 4–6 mL/kg IBW）</td>
+<td>Peak &lt; 35 cmH2O、plateau &lt; 25 cmH2O；peak &gt; 40 cmH2O 可能造成過度膨脹損傷</td>
+<td><a class="cite" href="#ref-M1">M1 p.1505, 1539–1540</a></td>
+</tr>
+<tr>
+<td>PEEP</td>
+<td>5–10 cmH2O</td>
+<td>COPD：不加 PEEP</td>
+<td><a class="cite" href="#ref-M1">M1 p.1540</a></td>
+</tr>
+<tr>
+<td>呼吸率</td>
+<td>12/min</td>
+<td>維持正常 PaCO2；OLV 時 Pa–ETCO2 差通常增加 1–3 mmHg</td>
+<td><a class="cite" href="#ref-M1">M1 p.1540</a></td>
+</tr>
+<tr>
+<td>模式</td>
+<td>PC 或 VC</td>
+<td><strong>肺移植後</strong>、肺泡、全肺切除等易受壓力傷害者用 PC；用 PC 時要緊盯實際潮氣容積</td>
+<td><a class="cite" href="#ref-M1">M1 p.1540</a></td>
+</tr>
+<tr>
+<td>PEEP 滴定</td>
+<td>5–10 cmH2O，使 driving pressure（plateau − PEEP）≤ 15 cmH2O</td>
+<td>先 recruitment 再加 PEEP</td>
+<td><a class="cite" href="#ref-M1">M1 p.1541</a></td>
+</tr>
+<tr>
+<td>側臥姿勢</td>
+<td>死腔增加，通常需增加 20% 分鐘通氣量</td>
+<td>—</td>
+<td><a class="cite" href="#ref-M1">M1 p.1539</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="conflict"><strong class="cf">不一致：</strong> <a class="cite" href="#ref-C1">C1</a> 對移植肺建議潮氣容積 &lt; 6 mL/kg PBW 並考慮供者體型；Miller 寫的是依病人 IBW 的 5–6 mL/kg。移植肺再灌流後應以哪個體重計算，建議科內決定。</p></div><div class="sub tb" id="s6-5"><h3>6.5 <span class="tag tb">教科書</span>OLV 低血氧處理（Miller Box 49.12）</h3><p>嚴重或急速去飽和：可以的話先回到雙肺通氣。漸進性去飽和，依序處理 <a class="cite" href="#ref-M1">M1 p.1540–1541</a>：</p>
+<ol>
+<li>確認 FiO2 為 1.0。</li>
+<li>支氣管鏡檢查 DLT / blocker 位置。</li>
+<li>確認心輸出量足夠；吸入藥降到 &lt; 1 MAC，停用血管擴張劑。</li>
+<li>通氣側 recruitment：≥ 20 cmH2O 維持 15–20 秒（會暫時讓低血氧更糟、可能低血壓）。</li>
+<li>通氣側加 PEEP（肺氣腫除外）。</li>
+<li>非通氣側：apneic oxygen insufflation，或先 recruitment 再給 CPAP 1–2 cmH2O。</li>
+<li>非通氣側部分通氣：間歇正壓通氣、支氣管鏡肺葉吹氣、以 blocker 做選擇性肺葉塌陷、小潮氣容積通氣。</li>
+<li>藥物調整。</li>
+<li>可行時以機械方式限制非通氣側血流（肺移植時外科可直接壓迫或夹住 <a class="cite" href="#ref-M1">M1 p.1543</a>）。</li>
+<li>VV ECMO。</li>
+</ol>
+<p>肺移植情境下，第 10 步通常改為 central VA ECMO，由 <a class="cite" href="#ref-C1">C1</a> 觸發條件決定（見第 7 節）。這是依 <a class="cite" href="#ref-C1">C1</a> 與 TGH 文獻推論，Miller 原文未這樣寫。</p></div><div class="sub tb" id="s6-6"><h3>6.6 <span class="tag tb">教科書</span>肺移植中的 OLV（Slinger、Kaplan）</h3><ul>
+<li><strong>低血氧時序：</strong> 開始 OLV 後 shunt 增加、低血氧惡化，直到外科釘合 / 夹住 PA <a class="cite" href="#ref-S1">S1 p.779</a>；低血氧約在 OLV 開始後 20 分鐘達高峰 <a class="cite" href="#ref-K1">K1 p.986</a>。</li>
+<li><strong>模式：</strong> OLV 時 pressure control 可降低峰壓，可能有利 <a class="cite" href="#ref-S1">S1 p.779</a>。</li>
+<li><strong>依順應性分組（Kaplan Box 25.9）：</strong> 順應性正常或下降（原發性肺高壓、纖維化）者維持潮氣容積與呼吸率；順應性上升（阻塞性）者同時降潮氣容積與呼吸率，允許高碳酸 <a class="cite" href="#ref-K1">K1 p.986</a>。</li>
+<li><strong>阻塞性疾病（Slinger case）：</strong> 允許高碳酸、降潮氣容積、降呼吸率、<strong>不加 PEEP</strong>、調 I:E 利於呼氣；呼吸道壓太高（可能誘發 RV failure）則降潮氣容積、提高呼吸率、調 I:E <a class="cite" href="#ref-S1">S1 p.784</a>。</li>
+<li><strong>PEEP 與 auto-PEEP：</strong> PEEP 可降低呼氣阻力而減少 air trapping，但外加 PEEP 超過 auto-PEEP 時反而加重，要密切監測 <a class="cite" href="#ref-K1">K1 p.983</a>。</li>
+<li><strong>低血氧處理：</strong> FiO2 1.0；非通氣側 CPAP 5–10 cmH2O（可能妨礙手術視野）或通氣側 PEEP 5–10 cmH2O（可能減少靜脈回流、抑制 HPV、增加 PVR）；必要時間歇重新膨肺；<strong>根本處理是外科夹住非通氣側 PA</strong>；降低吸入藥或改 TIVA、避免靜脈血管擴張劑以強化 HPV <a class="cite" href="#ref-S1">S1 p.784</a>；<a class="cite" href="#ref-K1">K1 p.986</a>。</li>
+<li><strong>可容忍範圍：</strong> ABG 以病人誘導前 baseline 為目標；嚴重高碳酸、低血氧或酸中毒且造成血行動力不穩，就是 ECMO / CPB 的適應症 <a class="cite" href="#ref-S1">S1 p.784</a>。單純高碳酸通常可耐受，本身不是 CPB 適應症 <a class="cite" href="#ref-K1">K1 p.987</a>。</li>
+<li><strong>非手術側氣胸：</strong> 大潮氣容積或肺泡疾病風險較高；表現為血氧與 EtCO2 驟降、峰壓驟升、低血壓。先暫停通氣與立即支氣管鏡，排除過度膨脹、痰塞、管位不當；強烈懷疑時可在術野針刺減壓，或由外科穿過縱膈減壓 <a class="cite" href="#ref-K1">K1 p.986, 988</a>。</li>
+</ul>
+<p class="conflict"><strong class="cf">不一致：非通氣側 CPAP 壓力。</strong> Slinger case 與 Kaplan 寫 5–10 cmH2O <a class="cite" href="#ref-S1">S1 p.784</a>；<a class="cite" href="#ref-K1">K1 p.986</a>；Miller 一般胸腔手術寫 1–2 cmH2O（先 recruitment）<a class="cite" href="#ref-M1">M1 p.1541</a>。</p></div></section>
+<section class="sec" id="s7"><h2><span class="n">7</span>術中 ECMO / CPB 策略</h2><p>TGH 的立場：需要術中心肺支持時，<strong>central VA ECMO 是首選，取代 CPB</strong><span class="tag tgh">TGH</span><a class="cite" href="#ref-T3">T3</a>。AATS 2022 共識同樣偏好 central VA ECMO 勝過傳統 CPB<span class="tag cons">共識·TGH 共著</span><a class="cite" href="#ref-C5">C5</a>。</p>
+<figure class="dia"><svg viewBox="0 0 760 520" role="img" aria-label="需要術中支持時，TGH 以 central VA ECMO 為首選" font-size="13" font-family="inherit"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--rule2)"/></marker></defs><text x="24" y="28" font-size="15" font-weight="700" fill="var(--ink)">需要術中支持時，TGH 以 central VA ECMO 為首選</text><text x="24" y="52" font-size="11.5" fill="var(--mut)">觸發條件 [C1]：FiO2 1.0 下 P/F ＜ 80 且 PIP ＞ 35 cmH2O、PA 壓超過體壓、</text><text x="24" y="68" font-size="11.5" fill="var(--mut)">無法保護性通氣、TEE 見 RV 衰竭；PA clamp 後先給足夠時間觀察</text><g fill="none" stroke="var(--rule2)" stroke-width="1.25"><path d="M190 138V170" marker-end="url(#fa)"/><path d="M570 138V170" marker-end="url(#fa)"/><path d="M290 210H380V302" marker-end="url(#fa)"/><path d="M470 210H380"/><path d="M190 250V276H120V302" marker-end="url(#fa)"/><path d="M570 250V276H638V302" marker-end="url(#fa)"/><path d="M380 358V406" marker-end="url(#fa)"/></g><g fill="none" stroke="var(--rule2)" stroke-width="1.25"><rect x="80" y="82" width="220" height="56" rx="8"/><rect x="460" y="82" width="220" height="56" rx="8"/><polygon points="90,210 190,170 290,210 190,250"/><polygon points="470,210 570,170 670,210 570,250"/><rect x="22" y="302" width="196" height="56" rx="8"/><rect x="540" y="302" width="196" height="56" rx="8"/><rect x="160" y="406" width="440" height="88" rx="8"/></g><rect x="258" y="302" width="244" height="56" rx="8" fill="var(--acc)" fill-opacity=".12" stroke="var(--acc)" stroke-width="2"/><g text-anchor="middle" fill="var(--ink)"><text x="190" y="106" font-weight="700">Off-pump 開始</text><text x="190" y="126" font-size="11.5" fill="var(--mut)">標準病人（預設）</text><text x="570" y="106" font-weight="700">VV ECMO bridge 病人</text><text x="570" y="126" font-size="11.5" fill="var(--mut)">直接帶原 VV 進 OR [T4]</text><text x="190" y="214">符合觸發條件？</text><text x="570" y="214" font-size="12">低血壓或 mPAP ＞ 40？</text><text x="120" y="326" font-weight="700">繼續 off-pump</text><text x="120" y="346" font-size="11.5" fill="var(--mut)">持續 TEE、ABG 監測</text><text x="380" y="326" font-weight="700">Central VA ECMO（首選）</text><text x="380" y="346" font-size="11.5">heparin 50–100 U/kg · ACT 160–180 s</text><text x="638" y="326" font-weight="700">維持原 VV</text><text x="638" y="346" font-size="11.5" fill="var(--mut)">術中低流量 [T4][T5]</text><text x="380" y="430" font-weight="700">術後是否延續 ECMO [T5]</text><text x="380" y="450" font-size="11.5">只有低血氧 → 可轉 VV</text><text x="380" y="466" font-size="11.5">肺高壓或心肌功能不良 → 維持 VA</text><text x="380" y="482" font-size="11.5">其餘：10–20 分鐘降到約 1 L/min 後脫離</text><text x="335" y="202" font-size="11.5" fill="var(--mut)">是</text><text x="425" y="202" font-size="11.5" fill="var(--mut)">是</text><text x="206" y="268" font-size="11.5" fill="var(--mut)">否</text><text x="586" y="268" font-size="11.5" fill="var(--mut)">否</text></g></svg>
+<figcaption>術中支持決策流程（來源：<a class="cite" href="#ref-C1">C1</a><a class="cite" href="#ref-T3">T3</a><a class="cite" href="#ref-T4">T4</a><a class="cite" href="#ref-T5">T5</a>）</figcaption></figure>
+<p>預設 off-pump；符合 <a class="cite" href="#ref-C1">C1</a> 觸發條件，或 VV bridge 病人血行動力不穩時，轉 central VA ECMO（來源：<a class="cite" href="#ref-C1">C1</a><a class="cite" href="#ref-T3">T3</a><a class="cite" href="#ref-T4">T4</a><a class="cite" href="#ref-T5">T5</a>）。</p><div class="sub" id="s7-1"><h3>7.1 證據：TGH ECMO vs CPB（2007–2013，配對 33 vs 66）</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>結果</th>
+<th>ECMO</th>
+<th>CPB</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>呼吸器天數（中位數）</td>
+<td>3</td>
+<td>7.5</td>
+<td>0.005</td>
+</tr>
+<tr>
+<td>ICU 天數</td>
+<td>5</td>
+<td>9.5</td>
+<td>0.026</td>
+</tr>
+<tr>
+<td>住院天數</td>
+<td>19</td>
+<td>27</td>
+<td>0.029</td>
+</tr>
+<tr>
+<td>90 天死亡率</td>
+<td>6%</td>
+<td>15%</td>
+<td>0.32</td>
+</tr>
+<tr>
+<td>輸血</td>
+<td>較少</td>
+<td>較多</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>來源：<span class="tag tgh">TGH</span><a class="cite" href="#ref-T3">T3</a>。注意這是回溯性配對研究，死亡率差異不顯著。</p></div><div class="sub" id="s7-2"><h3>7.2 何時上：常規 vs 選擇性</h3><ul>
+<li>共識：不常規使用，留給選定病人 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>術中的觸發條件：難治低血氧（FiO2 1.0 下 PaO2/FiO2 &lt; 80 mmHg、PIP &gt; 35 cmH2O）、PA 壓超過體循環壓、無法做保護性通氣；由 TEE 輔助決定 <a class="cite" href="#ref-C1">C1</a> 5.8。</li>
+<li>PA clamp 後要給足夠時間觀察再決定是否上 ECLS <a class="cite" href="#ref-C1">C1</a> 5.7；但崩潰時不要拖延 VA ECMO / CPB <a class="cite" href="#ref-C1">C1</a> 5.10。</li>
+<li>「常規上 VA ECMO」與「需要時才上」尚無定論；已有可行性 RCT，準備做多中心試驗【非 TGH，Cypel 為共同作者】<a class="cite" href="#ref-T21">T21</a>。</li>
+<li>依 TGH 發表推論，TGH 採「選擇性 / on-demand」：2007–2013 年約 39.7% 需要心肺支持 <a class="cite" href="#ref-T3">T3</a>。現行比例<span class="tag todo">待確認</span>。</li>
+</ul></div><div class="sub" id="s7-3"><h3>7.3 插管位置（TGH 作者整理）</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>切口</th>
+<th>動脈端</th>
+<th>靜脈端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clamshell / hemiclamshell</td>
+<td>升主動脈、降主動脈或股動脈（亦可腋動脈）</td>
+<td>RA、PA 或股靜脈（亦可頸靜脈）</td>
+</tr>
+<tr>
+<td>胸骨正中</td>
+<td>升主動脈或股動脈</td>
+<td>RA 或股靜脈</td>
+</tr>
+<tr>
+<td>右開胸</td>
+<td>升主動脈或股動脈</td>
+<td>RA 或股靜脈</td>
+</tr>
+<tr>
+<td>左開胸</td>
+<td>降主動脈或股動脈</td>
+<td>PA 或股靜脈</td>
+</tr>
+</tbody>
+</table></div>
+<p>來源：<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。肺移植術中典型為 central（RA–升主動脈）VA，可用較大 cannula 與較高流量 <a class="cite" href="#ref-T5">T5</a>。</p></div><div class="sub" id="s7-4"><h3>7.4 抗凝：ECMO vs CPB</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>CPB</th>
+<th>ECMO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heparin 起始 bolus</td>
+<td>300–400 U/kg</td>
+<td>50–100 U/kg</td>
+</tr>
+<tr>
+<td>目標 ACT</td>
+<td>&gt; 480 s</td>
+<td>160–200 s</td>
+</tr>
+<tr>
+<td><strong>TGH 術中實際目標</strong></td>
+<td>—</td>
+<td><strong>ACT 160–180 s</strong>（「in our institution」）</td>
+</tr>
+<tr>
+<td>儲血槽</td>
+<td>有</td>
+<td>無</td>
+</tr>
+<tr>
+<td>Priming volume</td>
+<td>大</td>
+<td>小</td>
+</tr>
+</tbody>
+</table></div>
+<p>來源：<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。Heparin-coated 管路可在前 6 小時大幅減少 heparin 需求 <a class="cite" href="#ref-T5">T5</a>。</p></div><div class="sub" id="s7-5"><h3>7.5 VV ECMO bridge 病人進 OR</h3><ul>
+<li>可直接使用原本的 VV；全身低血壓或 mPAP &gt; 40 mmHg（或判斷極可能發生）時轉 central VA。兩組 90 天死亡率 0% vs 9.0%（p = 0.35）。轉 VA 較常見於 low-flow VV bridge 與 lobar transplant<span class="tag tgh">TGH</span><a class="cite" href="#ref-T4">T4</a>。</li>
+<li>Hybrid 支持時，VV 術中維持低流量以避免管路血栓<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。</li>
+</ul></div><div class="sub" id="s7-6"><h3>7.6 流量與脫離</h3><ul>
+<li>VV：CO2 移除約 1.0 L/min 即足；嚴重肺損傷要維持氧合通常需 3–6 L/min<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。</li>
+<li>VA 脫離：10–20 分鐘內逐步降流量，到約 1 L/min 時停止<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。</li>
+<li>術後是否延續 ECMO，見第 12 節。</li>
+</ul>
+<p>更完整的 39 條術中 ECLS 建議見 ISHLT 2026 Part II<span class="tag cons">共識·TGH 共著</span><a class="cite" href="#ref-C3">C3</a>（僅讀到摘要）。</p>
+<p><strong><span class="tag tb">教科書</span>補充 <a class="cite" href="#ref-M1">M1 p.1562, 1568</a>：</strong> 肺移植中 ECMO 與 CPB 的使用，各中心差異很大；成人術中 VA ECMO 正大幅取代 CPB。VA 可周邊（股動靜脈）或中央（RA 與升主動脈）插管；VV 可用右頸靜脈雙腔單管，或兩管（通常股 + 頸）。術中使用 ECMO 時，除周邊血氧外也建議監測腦部血氧。</p></div><div class="sub tb" id="s7-7"><h3>7.7 <span class="tag tb">教科書</span>ECLS 適應症與實務（Slinger、Kaplan）</h3><p><strong>預先上 ECLS：</strong> 嚴重肺高壓與心肺聯合移植 <a class="cite" href="#ref-S1">S1 p.780</a>；嚴重肺高壓很少耐受得了 PA clamp <a class="cite" href="#ref-S1">S1 p.779</a>。Kaplan：肺高壓超過體壓三分之二者，一般在 PA clamp 前先上 CPB；iNO 20–40 ppm 可能讓部分病人免用 CPB <a class="cite" href="#ref-K1">K1 p.986</a>。</p>
+<p><strong>Kaplan Box 25.10：術中上 CPB 的指標 <a class="cite" href="#ref-K1">K1 p.986</a></strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>指標</th>
+<th>門檻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cardiac index</td>
+<td>&lt; 2 L/min/m2</td>
+</tr>
+<tr>
+<td>SvO2</td>
+<td>&lt; 60%</td>
+</tr>
+<tr>
+<td>MAP</td>
+<td>&lt; 50–60 mmHg</td>
+</tr>
+<tr>
+<td>SaO2</td>
+<td>&lt; 85–90%</td>
+</tr>
+<tr>
+<td>pH</td>
+<td>&lt; 7.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>這是以 CPB 為主時代的指標；現行的 ECMO 觸發條件見 <a class="cite" href="#ref-C1">C1</a> 5.8（第 7.2 節）。</p>
+<p><strong>必須用 CPB 的情況 <a class="cite" href="#ref-K1">K1 p.987</a>：</strong> 嚴重肺高壓（PA clamp 會造成急性 RV failure 與對側肺水腫）、需修補心臟異常（PFO、ASD、VSD）、嚴重血行動力或氣體交換不穩、活體親屬肺葉移植。經驗豐富的團隊做雙側序貫移植，只有約四分之一用 CPB <a class="cite" href="#ref-K1">K1 p.986</a>。</p>
+<p><strong>Off-pump 順序：</strong> 先換 V/Q 灌流較少的那一側 <a class="cite" href="#ref-S1">S1 p.780</a>；Kaplan 寫功能最差的自體肺先移植 <a class="cite" href="#ref-K1">K1 p.983</a>。單側移植通常 off-pump；前側開胸、平躺姿勢較容易緊急插管 <a class="cite" href="#ref-S1">S1 p.779–780</a>。各種位置都要把鼠蹊部消毒露出，以備 CPB <a class="cite" href="#ref-K1">K1 p.982–983</a>。</p>
+<p><strong>VA ECMO：</strong> 和 CPB 一樣提供心肺支持，但 heparin 用量較少。偏好 central（RA–升主動脈），流量可較高、抗凝可較少。Peripheral（股靜脈–股動脈）可在嚴重 PGD 時延續到術後且可關胸 <a class="cite" href="#ref-S1">S1 p.780</a>。ECMO 可較少 heparin 且易延續到術後，故常優先於 CPB <a class="cite" href="#ref-S1">S1 p.784</a>。</p>
+<p><strong>Harlequin 症候群：</strong> Peripheral VA 低流量時，經心肺的去氧血會供應腦部 → 右上肢放 SpO2 與動脈導管，加腦部血氧 <a class="cite" href="#ref-S1">S1 p.780</a>。Kaplan 對 femoral 部分 CPB 的同樣問題：增加靜脈回流與流量、在 RA 加靜脈 cannula、提高 FiO2 並加 PEEP 以減少肺內分流 <a class="cite" href="#ref-K1">K1 p.987</a>。</p>
+<p><strong>VV ECMO：</strong> 只提供呼吸支持，但矯正低血氧與高碳酸可明顯改善 RV 功能；通常周邊插管（雙腔單管或兩管）<a class="cite" href="#ref-S1">S1 p.780</a>。</p>
+<p><strong>ECMO 中的輸液：</strong> ECMO 流量高度依賴靜脈壓，要給足液體維持流量，又不能過量造成「濕肺」<a class="cite" href="#ref-S1">S1 p.780</a>。</p>
+<p><strong>Kaplan 對 ECMO 的說法 <a class="cite" href="#ref-K1">K1 p.987</a>：</strong> 用 heparin-bonded 管路可能減少肺水腫；手術視野沒有 cannula，左側移植跟右側一樣順手；可精準控制通過新肺的心輸出量，有利於控制性再灌流，對進展性肺高壓尤其有用；未觀察到輸血增加。</p></div></section>
+<section class="sec" id="s8"><h2><span class="n">8</span>PA clamping 與右心衰竭處理</h2><p>PA clamp 是肺移植麻醉最危險的時刻：clamp 前先把血行動力調好，clamp 後用 TEE 看 RV，給足夠時間再決定是否上 ECLS <a class="cite" href="#ref-C1">C1</a> 5.7。</p><div class="sub" id="s8-1"><h3>8.1 Clamp 前後的處理原則</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>建議</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clamp 前</td>
+<td>用非特異性措施加審慎使用血管擴張 / 收縮劑優化血行動力</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>要避免</td>
+<td>低血氧、高碳酸、酸中毒、低體溫</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>血壓</td>
+<td>肺高壓合併 RV 功能不良者，嚴格避免低血壓</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>升壓劑</td>
+<td>Norepinephrine、vasopressin 首選</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>強心劑</td>
+<td>只在心衰合併器官灌流不足、排除其他原因後使用；不預防性使用；不再使用 dopamine</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>心律</td>
+<td>即將 RV failure 時維持或恢復窦性心律</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>肺血管擴張劑</td>
+<td>偏好吸入性；靜脈性擴張劑可能使 RV 惡化、増加右向左分流</td>
+<td><a class="cite" href="#ref-C1">C1</a>；TGH 的 Granton 同樣主張吸入性、選擇性肺血管擴張<span class="tag tgh">TGH</span><a class="cite" href="#ref-T13">T13</a></td>
+</tr>
+<tr>
+<td>iNO</td>
+<td>約 20 ppm，為 RV failure 的 rescue；吸入性 prostacyclin 為替代</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>預防性使用</td>
+<td>預防性肺血管擴張劑未顯示預後好處</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>輸液</td>
+<td>以 CVP、stroke volume、echo 引導</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>通氣</td>
+<td>肺高壓者 PaCO2 30–35 mmHg（CO2 排除無障礙時）；用能維持 normocapnia 的最低壓力與潮氣容積</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+</tbody>
+</table></div></div><div class="sub" id="s8-2"><h3>8.2 iNO：TGH 自己的 RCT</h3><p>TGH 的 RCT（84 例）在再灌流後 10 分鐘開始給 iNO 20 ppm，對 PaO2/FiO2、拔管時間（32 vs 34 h）、ICU 天數、死亡率都沒有差異<span class="tag tgh">TGH</span><a class="cite" href="#ref-T6">T6</a>。所以 iNO 的定位是<strong>血行動力 / RV 的工具</strong>，不是預防 PGD 的藥物；共識也說 iNO 不應單獨當作再灌流治療 <a class="cite" href="#ref-C1">C1</a> 5.10。TGH 麻醉科 McRae 早期 review 特別討論 NO 在再灌流損傷的角色<span class="tag tgh">TGH</span><a class="cite" href="#ref-T24">T24</a>。</p>
+<p><strong><span class="tag tb">教科書</span>Miller Box 49.3：肺疾病引起的肺高壓，處理原則 <a class="cite" href="#ref-M1">M1 p.1511</a>：</strong></p>
+<ol>
+<li>盡量避免會降血壓、擴張血管的麻醉藥。</li>
+<li>Ketamine 不會加重肺高壓。</li>
+<li>用 norepinephrine、phenylephrine、vasopressin 維持全身血壓。</li>
+<li>需要時用吸入性肺血管擴張劑（NO、prostacyclin），不用靜脈擴張劑。</li>
+<li>胸段硬膜外局部麻醉藥要小心使用，必要時配合強心劑。</li>
+<li>監測心輸出量。</li>
+</ol>
+<p class="conflict"><strong class="cf">不一致：吸入性藥物劑量。</strong> Miller 寫嚴重肺高壓可考慮 iNO 10–40 ppm 或霧化 prostacyclin 50 ng/kg/min <a class="cite" href="#ref-M1">M1 p.1510</a>；<a class="cite" href="#ref-C1">C1</a> 把 iNO 約 20 ppm 列為 RV failure 的 rescue；TGH RCT 用的是 20 ppm <a class="cite" href="#ref-T6">T6</a>。Miller 講的是非心臟胸腔手術，不是肺移植。</p></div><div class="sub" id="s8-3"><h3>8.3 第二側植入</h3><ul>
+<li>夹第二側自體 PA 時如果 PA 壓意外升高，代表第一側吻合可能有問題，要先處理 <a class="cite" href="#ref-C1">C1</a> 5.14。</li>
+<li>左側植入對血行動力影響較大（心臟要搬動）；外科與麻醉要持續溝通 <a class="cite" href="#ref-C1">C1</a> 5.14。</li>
+<li>此時第一側移植肺承受全部心輸出量，要維持保護性灌流與通氣、留意早期 PGD <a class="cite" href="#ref-C1">C1</a> 5.14。</li>
+</ul></div><div class="sub tb" id="s8-4"><h3>8.4 <span class="tag tb">教科書</span>RV failure 處理（Slinger、Kaplan）</h3><p><strong>PA test clamp：</strong> 有肺高壓者，外科先暫時夹 PA，看 PA 壓與 RV 功能的反應；TEE 早期診斷 RV failure 可及時處理、可能免用 ECLS <a class="cite" href="#ref-S1">S1 p.779</a>。Kaplan：RV 儲備不確定時，試夹 5–10 分鐘，用連續 CO、RVEF 與 TEE 評估；CO 明顯下降可預測需要體外支持 <a class="cite" href="#ref-K1">K1 p.986</a>。夹 PA 後 PA 壓上升是預期的；沒有上升也不代表安全，仍要留意 RV <a class="cite" href="#ref-S1">S1 p.784</a>。</p>
+<p><strong>藥物選擇：</strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>藥物</th>
+<th>Slinger（S1）</th>
+<th>Kaplan（K1）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>升壓劑</td>
+<td>Norepinephrine 為首選（改善心室間交互、冠狀灌流、可能改善 RV–PA coupling）；難治低血壓加 vasopressin [p.780]</td>
+<td>用 α 作用劑維持 RV 冠狀灌流壓；vasopressin 是好選擇；norepinephrine 可改善全身 / 肺壓力比 [p.983]</td>
+</tr>
+<tr>
+<td>強心劑</td>
+<td>Catecholamines、PDE-I 增加 RV 收縮力；PDE-I 可降 PVR 但會全身血管擴張，常需加升壓劑；levosimendan 改善 RV–PA coupling 但也擴張血管 [p.779]</td>
+<td>PVR 高時用 dobutamine / milrinone 等強心劑，比給水好；PVR 正常時才加前負荷；milrinone 常需搭配 epinephrine 或 norepinephrine [p.983, 987]</td>
+</tr>
+<tr>
+<td>吸入性擴張劑</td>
+<td>iNO、prostacyclin 降 PVR、改善氧合、可逆轉 RV failure [p.779]</td>
+<td>iNO 20–40 ppm；PGE1 0.05–0.15 µg/kg/min（小心全身與氣體交換副作用）；iNO 與霧化 prostacyclin 有協同作用 [p.983–984]</td>
+</tr>
+<tr>
+<td>靜脈擴張劑</td>
+<td>—</td>
+<td>Nitroprusside / PGE1 只在輕中度肺高壓有用，末期肺高壓效果有限 [p.983]</td>
+</tr>
+<tr>
+<td>術前藥物</td>
+<td>—</td>
+<td>術前已在用的 prostaglandin 輸注<strong>術中不要停</strong> [p.984]</td>
+</tr>
+<tr>
+<td>通氣</td>
+<td>—</td>
+<td>避免 PEEP、大潮氣容積、呼氣時間不足，胸內壓上升會立即惡化 RV [p.983]</td>
+</tr>
+</tbody>
+</table></div>
+<p class="conflict"><strong class="cf">不一致：iNO 劑量總表。</strong> <a class="cite" href="#ref-C1">C1</a> 約 20 ppm（rescue）；TGH RCT 20 ppm <a class="cite" href="#ref-T6">T6</a>；Miller 10–40 ppm <a class="cite" href="#ref-M1">M1 p.1510</a>；Kaplan 20–40 ppm <a class="cite" href="#ref-K1">K1 p.983, 986</a>。Slinger case 的作者機構「常規」給 iNO 或 inhaled epoprostenol，但作者自己也說在肺移植的好處有爭議 <a class="cite" href="#ref-S1">S1 p.784</a>；這與 <a class="cite" href="#ref-C1">C1</a>「預防性使用未顯示預後好處」及 TGH RCT 結果並列參考。</p></div></section>
+<section class="sec" id="s9"><h2><span class="n">9</span>再灌流與 PGD 預防</h2><p>再灌流後的頭 10 分鐘是麻醉可以影響 PGD 的關鍵時段：控制性再灌流、允許性低血壓、用血管活性藥物限制微血管壓力 <a class="cite" href="#ref-C1">C1</a> 5.10。</p><div class="sub" id="s9-1"><h3>9.1 再灌流步驟</h3><ol>
+<li>再確認 DLT 位置、清痰、支氣管鏡檢查吻合 <a class="cite" href="#ref-C1">C1</a> 5.9。</li>
+<li>輕柔膨肺後再灌流與排氣：<strong>低 FiO2、低壓力、低呼吸率</strong>，潮氣容積與 PEEP 逐步往上加 <a class="cite" href="#ref-C1">C1</a> 5.9。</li>
+<li>外科控制性釋放 PA clamp（controlled reperfusion），麻醉同步維持允許性低血壓與血管活性藥物 <a class="cite" href="#ref-C1">C1</a> 5.10。</li>
+<li>TEE 看 RV、PA 吻合、肺靜脈 <a class="cite" href="#ref-C1">C1</a> 5.9。</li>
+<li>FiO2 維持最低可接受（SpO2 &gt; 90%、PaO2 &gt; 60 mmHg）<a class="cite" href="#ref-C1">C1</a> 5.11。</li>
+</ol>
+<p>外科慢放 PA clamp 的具體時間與步驟，TGH 公開資料未找到<span class="tag todo">待確認</span>；請和我們胸腔外科對齊。</p></div><div class="sub tb" id="s9-1a"><h3>9.1a <span class="tag tb">教科書</span>再灌流細節（部分回答上方「待確認」）</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>再灌流速度</td>
+<td>慢慢放，歷時 5–10 分鐘；可能因儲存的 pneumoplegia、發炎介質、氣泡進入全身循環而明顯低血壓</td>
+<td><a class="cite" href="#ref-S1">S1 p.780</a></td>
+</tr>
+<tr>
+<td>初始通氣</td>
+<td>輕柔 recruitment、限制峰壓、PEEP 5–10 cmH2O、<strong>FiO2 一開始 &lt; 40%</strong></td>
+<td><a class="cite" href="#ref-S1">S1 p.780</a></td>
+</tr>
+<tr>
+<td>雙側移植的氧合</td>
+<td>新移植肺以保護性通氣再灌流時，剩下的自體肺可用高 FiO2 維持氧合；之後自體肺停止通氣以便剔除，移植肺 FiO2 依需要調高</td>
+<td><a class="cite" href="#ref-S1">S1 p.780</a></td>
+</tr>
+<tr>
+<td>最脆弱時段</td>
+<td>雙側移植兩次植入之間：第一側新肺要承受兩倍血流（全部心輸出量）</td>
+<td><a class="cite" href="#ref-S1">S1 p.784</a></td>
+</tr>
+<tr>
+<td>機構標準範例</td>
+<td>PEEP（例如 8）、最低 FiO2 使 SpO2 &gt; 90%、峰壓（例如 &lt; 30）— 原文為「常見的機構標準化做法」的舉例，非建議值</td>
+<td><a class="cite" href="#ref-S1">S1 p.784</a></td>
+</tr>
+<tr>
+<td>新肺通氣目標</td>
+<td>避免肺塗陷、高氧與壓力傷害，這些都會快速造成肺水腫</td>
+<td><a class="cite" href="#ref-S1">S1 p.784</a></td>
+</tr>
+<tr>
+<td>類固醇</td>
+<td>給糖皮質類固醇後才移除血管夾、開始再灌流（未給劑量）</td>
+<td><a class="cite" href="#ref-K1">K1 p.982</a></td>
+</tr>
+<tr>
+<td>Pulmonoplegia</td>
+<td>先冷（4°C）後溫（37°C）沖洗以達到控制性再灌流；Box 25.6 成分含 Hct 18–20 去白血球血、L-glutamate、L-aspartate、adenosine、lidocaine、nitroglycerin、verapamil、dextrose、insulin</td>
+<td><a class="cite" href="#ref-K1">K1 p.982</a></td>
+</tr>
+<tr>
+<td>再灌流低血壓（不用 CPB）</td>
+<td>常有輕中度血壓下降，偶有嚴重低血壓，多為全身血管擴張；大劑量 α 作用劑有效且短暫，最常用 norepinephrine 與 vasopressin</td>
+<td><a class="cite" href="#ref-K1">K1 p.987</a></td>
+</tr>
+<tr>
+<td>再灌流後通氣</td>
+<td>依 ARDSnet：潮氣容積 6 mL/kg、plateau &lt; 30 cmH2O；FiO2 降到 SpO2 &gt; 90% 所需最低</td>
+<td><a class="cite" href="#ref-K1">K1 p.987</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="conflict"><strong class="cf">不一致：再灌流初期 FiO2。</strong> Slinger 明確寫一開始 &lt; 40% <a class="cite" href="#ref-S1">S1 p.780</a>；<a class="cite" href="#ref-C1">C1</a> 與 Kaplan 寫「最低可接受」（SpO2 &gt; 90%）<a class="cite" href="#ref-C1">C1</a> 5.11；<a class="cite" href="#ref-K1">K1 p.987</a>。兩者方向一致，只是 Slinger 給了具體數字。</p></div><div class="sub" id="s9-2"><h3>9.2 麻醉可控的 PGD 風險因子</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>措施</th>
+<th>建議</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>責任</td>
+<td>麻醉應「擁有」術中可修正的 PGD 風險因子</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>肺壓</td>
+<td>全程降低 PA 壓與 PVR</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>CPB</td>
+<td>避免 CPB 可能是影響最大的一步；但嚴重不穩時不要拖延</td>
+<td><a class="cite" href="#ref-C1">C1</a>；<span class="tag tgh">TGH</span><a class="cite" href="#ref-T3">T3</a></td>
+</tr>
+<tr>
+<td>通氣</td>
+<td>保護性通氣（見第 6 節）</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>輸液 / 輸血</td>
+<td>過多輸液、低分子量 gelatin、異體輸血可能加重 PGD（見第 10 節）</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>iNO</td>
+<td>不單獨作為再灌流治療；TGH RCT 無效</td>
+<td><a class="cite" href="#ref-C1">C1</a>；<span class="tag tgh">TGH</span><a class="cite" href="#ref-T6">T6</a></td>
+</tr>
+<tr>
+<td>抗氧化劑</td>
+<td>理論上有利，藥物與劑量未確立</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+</tbody>
+</table></div></div><div class="sub" id="s9-3"><h3>9.3 PGD 定義（ISHLT 2016）</h3><p>依 T0、T24、T48、T72 的 PaO2/FiO2 加上胸片是否有肺水腫分級 <a class="cite" href="#ref-C6">C6</a>：</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>分級</th>
+<th>胸片浸潤</th>
+<th>PaO2/FiO2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>無</td>
+<td>任何數值</td>
+</tr>
+<tr>
+<td>1</td>
+<td>有</td>
+<td>&gt; 300</td>
+</tr>
+<tr>
+<td>2</td>
+<td>有</td>
+<td>200–300</td>
+</tr>
+<tr>
+<td>3</td>
+<td>有</td>
+<td>&lt; 200（或因肺功能上 ECMO）</td>
+</tr>
+</tbody>
+</table></div>
+<p>本表依 <a class="cite" href="#ref-C6">C6</a> 整理，本次未讀全文；grade 3 「P/F &lt; 200 或在 ECMO 上」與 TGH 研究的操作定義一致<span class="tag tgh">TGH</span><a class="cite" href="#ref-T25">T25</a>。寫入 protocol 前請對照 <a class="cite" href="#ref-C6">C6</a> 原文（含經鼻氧氣、非侵入性通氣的判定細節）。</p></div><div class="sub" id="s9-4"><h3>9.4 供肺來源對 PGD 的影響（TGH 數據）</h3><ul>
+<li>EVLP 肺：PGD（72 h）15% vs 一般肺 30%（p = 0.11）<span class="tag tgh">TGH</span><a class="cite" href="#ref-T7">T7</a>。</li>
+<li>10°C 保存：PGD3（72 h）5.7% vs 9.3%<span class="tag tgh">TGH</span><a class="cite" href="#ref-T8">T8</a>。</li>
+<li>預後：術後 72 h 仍插管者死亡或再移植風險增加 55%，主要是合併嚴重 PGD 的病人（HR 2.35）<span class="tag tgh">TGH</span><a class="cite" href="#ref-T12">T12</a>。</li>
+</ul></div><div class="sub tb" id="s9-5"><h3>9.5 <span class="tag tb">教科書</span>再灌流損傷 / PGD 的處理</h3><ul>
+<li>表現：低血氧（FiO2 提高也沒用）、順應性下降、肺高壓，嚴重時肺水腫 <a class="cite" href="#ref-S1">S1 p.780</a>。早期圓術期最常見的死因是再灌流損傷造成的移植肺功能不良 <a class="cite" href="#ref-K1">K1 p.974, 988</a>。</li>
+<li><strong>先排除機械性原因</strong>：肺靜脈或動脈吻合狹窄、扉折（TEE 評估）<a class="cite" href="#ref-S1">S1 p.785</a>；沒有技術性原因解釋肺高壓與 RV failure，才懷疑移植肺功能不良 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>保護性通氣；吸入性肺血管擴張劑可幫助降低 FiO2 <a class="cite" href="#ref-S1">S1 p.785</a>。iNO 可改善再灌流損傷的氧合，但常規用來預防效益有限 <a class="cite" href="#ref-S1">S1 p.780</a>。若用 iNO 控制術後肺高壓，要慢慢停以避免反彈性肺血管收縮 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>手術室中嚴重再灌流肺水腫不常見，但一旦發生可致命：大量粉紅泡沫痰需持續抽吸。處理：選擇性分側通氣下給高 PEEP、利尿、限制輸液 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>嚴重 PGD 可上 ECLS，通常是 VV ECMO，結果可接受 <a class="cite" href="#ref-S1">S1 p.780</a>；需 ECMO 數天至再灌流損傷恢復，存活率高 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>肺高壓病人移植後，RV 功能持續低下（baseline RV FAC &lt; 30% 且移植後未上升）與圓術期死亡有關 <a class="cite" href="#ref-K1">K1 p.984</a>。</li>
+</ul></div></section>
+<section class="sec" id="s10"><h2><span class="n">10</span>輸液與輸血</h2><p>方向是限制性輸液與減少異體輸血，但不能犧牲灌流壓、心輸出量與腎灌流 <a class="cite" href="#ref-C1">C1</a> 5.12。</p><div class="sub" id="s10-1"><h3>10.1 輸液</h3><ul>
+<li>晶體液為主，高分子量膠體液為輔 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>過多輸液、低分子量 gelatin、異體輸血可能加重肺損傷與 PGD <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>以 CVP、stroke volume、echo 引導輸液；不用 dynamic preload 指標 <a class="cite" href="#ref-C1">C1</a>。</li>
+</ul></div><div class="sub" id="s10-2"><h3>10.2 輸血與凝血</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>建議</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>紅血球</td>
+<td>盡量減少；以臨床標準決定，不用單一 Hb trigger；可參考 SvO2 / ScvO2</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>FFP</td>
+<td>只用於無法控制的出血</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>PCC</td>
+<td>有 RV failure 或體液過負荷疑慮時可用（取代大量 FFP）</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>纖維蛋白原</td>
+<td>Cryo 或 fibrinogen concentrate；trigger 1.2 g/L、目標 2.8 g/L；偏好測血漿濃度而非 viscoelastic</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>血小板</td>
+<td>不單看數字輸；活動性出血時用 POC 檢測</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>大量出血</td>
+<td>RBC : PLT : FFP = 1:1:1</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>rFVIIa</td>
+<td>不建議</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>抗纖溶</td>
+<td>Aprotinin 可減輸血（有腎風險，需當地核准）；高劑量 tranexamic acid 有癫癇風險</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>再次開胸</td>
+<td>物理或局部止血措施可能有幫助</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>ECMO 中</td>
+<td>ACT 之外加 ROTEM、血小板功能，尤其 bridge 病人；出血經 cell saver 回收</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a></td>
+</tr>
+</tbody>
+</table></div></div><div class="sub" id="s10-3"><h3>10.3 TGH 的輸血數據</h3><ul>
+<li>ECMO 組輸血少於 CPB 組<span class="tag tgh">TGH</span><a class="cite" href="#ref-T3">T3</a>。</li>
+<li>VV bridge 病人術中維持 VV 者紅血球輸注較少（5 vs 8 單位，p = 0.06）<span class="tag tgh">TGH</span><a class="cite" href="#ref-T4">T4</a>。</li>
+<li>iTPE：平均 pRBC 4.2 vs 2.9 單位；24 h 內 ≥ 5 單位的 OR 1.9，但血胸再手術（5% vs 5%）與 30 天死亡率無差異<span class="tag tgh">TGH</span><a class="cite" href="#ref-T9">T9</a>。</li>
+<li>TGH 麻醉科的 Syrett 與 Huang 就輸血比例與 PGD 的關係撰寫評論<span class="tag tgh">TGH</span><a class="cite" href="#ref-T26">T26</a>（僅讀到標題）。</li>
+</ul></div><div class="sub tb" id="s10-4"><h3>10.4 <span class="tag tb">教科書</span>輸液與凝血（Slinger、Kaplan）</h3><ul>
+<li>移植肺因再膨脹損傷、缺血再灌流微血管滲漏、沒有淋巴引流，容易發生低壓性肺水腫 → 建議限制性輸液，外科失血以 colloid 或血品 bolus 補充 <a class="cite" href="#ref-S1">S1 p.779</a>。</li>
+<li>Gelatin 用量越多，A-a gradient 越大、延遲拔管機率越高（McIlroy）；是否適用於其他 colloid 不明 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>術後繼續限制輸液、適時利尿 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>CPB 後凝血異常常見，雙側比單側嚴重；用 ACT 確認 heparin 完全中和；術前 warfarin 以 FFP 積極矯正；凝血異常持續時可經驗性給血小板；aprotinin 已停產，tranexamic acid 初步資料顯示可能與 aprotinin 相當 <a class="cite" href="#ref-K1">K1 p.987</a>。</li>
+<li>快速輸液系統在吻合漏、縱膈側枝、胸壁沾黏出血時可以救命 <a class="cite" href="#ref-K1">K1 p.985</a>。</li>
+</ul>
+<p class="conflict"><strong class="cf">不一致：輸液種類。</strong> <a class="cite" href="#ref-C1">C1</a> 以晶體液為主、高分子量膠體液為輔，並警告低分子量 gelatin <a class="cite" href="#ref-C1">C1</a> 5.12；Slinger 寫失血以 colloid 或血品補充 <a class="cite" href="#ref-S1">S1 p.779</a>；Kaplan 警告 gelatin <a class="cite" href="#ref-K1">K1 p.988</a>。兩者都主張限制性輸液，差別在膠體液的定位。</p>
+<p class="conflict"><strong class="cf">不一致：aprotinin。</strong> Kaplan 寫已停產 <a class="cite" href="#ref-K1">K1 p.987</a>；<a class="cite" href="#ref-C1">C1</a> （2021）寫「在有核准的地區」可用 <a class="cite" href="#ref-C1">C1</a> 5.13。台灣可得性<span class="tag todo">待確認</span>。</p></div></section>
+<section class="sec" id="s11"><h2><span class="n">11</span>止痛</h2><p>共識建議多模式止痛，并推薦 thoracic epidural analgesia（TEA，80% 同意）<a class="cite" href="#ref-C1">C1</a>。<strong>TGH 的硬膜外放置時機與抽接規則，本次未找到公開資料<span class="tag todo">待確認</span></strong>，可能在 <a class="cite" href="#ref-T1">T1</a> 內。</p><div class="sub" id="s11-1"><h3>11.1 共識建議</h3><ul>
+<li>多模式止痛 <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>推薦 TEA <a class="cite" href="#ref-C1">C1</a>。</li>
+<li>術後避免 NSAIDs（腎風險）<a class="cite" href="#ref-C1">C1</a>。</li>
+<li>雙側前側開胸或胸骨正中，比 clamshell 可能較不痛 <a class="cite" href="#ref-C1">C1</a>。</li>
+</ul></div><div class="sub" id="s11-2"><h3>11.2 TEA 的證據與實務風險（非 TGH）</h3><ul>
+<li>Best-evidence 整理：5 篇中 4 篇支持 TEA 可縮短呼吸器時間、ICU 天數與呼吸合併症，但證據等級低<span class="tag non">非 TGH</span><a class="cite" href="#ref-N2">N2</a>。</li>
+<li>UCSF clamshell 系列：TEA 有 33% 因抗凝或血行動力不穩延到 POD1 之後才放；2 例 test bolus 後血行動力不穩需 code；肋間神經 cryoanalgesia 止痛效果類似<span class="tag non">非 TGH</span><a class="cite" href="#ref-N1">N1</a>。</li>
+</ul>
+<p><strong><span class="tag tb">教科書</span>補充：</strong></p>
+<ul>
+<li>TEA（局部麻醉藥加 opioid）是開胸術後止痛的「gold standard」，其他方法都以它為比較基準 <a class="cite" href="#ref-M1">M1 p.1571</a>。</li>
+<li>Paravertebral 與 TEA 止痛相當，失敗率較低、硬膜外血腫風險較低，低血壓、噘心、尿滝留較少；可在開胸時直視放置導管 <a class="cite" href="#ref-M1">M1 p.1572</a>。注意：一般劑量的 bupivacaine 輸注第 4 天血中濃度可能接近中毒範圍 <a class="cite" href="#ref-M1">M1 p.1572</a>。</li>
+<li>Clamshell 切口對雙側肺移植暴露良好，但術後疼痛與胸壁功能障礙是缺點 <a class="cite" href="#ref-M1">M1 p.1549</a>。</li>
+</ul>
+<p><strong><span class="tag tb">教科書</span>肺高壓病人放 TEA 要小心 <a class="cite" href="#ref-M1">M1 p.1510–1511</a>：</strong></p>
+<ul>
+<li>肺疾病引起的肺高壓病人，血行動力穩定似乎非常依賴心臟交感神經張力。</li>
+<li>豬的實驗（Missant 2009）：胸段硬膜外阻斷會消除 RV 後負荷上升時應有的收縮力代償；腰段硬膜外不會。</li>
+<li>這類病人放 TEA 常需低劑量強心劑或升壓劑輸注，可能因此需要保留中心靜脈導管並入 ICU。</li>
+<li>Paravertebral 在心功能正常者術後血行動力較穩，但未在肺高壓病人研究。</li>
+</ul>
+<p>對本院 protocol 的意義：PAH / 嚴重 RV 功能不良的移植病人，TEA 的放置時機與給藥需特別規定<span class="tag todo">待確認</span>。</p>
+<p><strong><span class="tag tb">教科書</span>肺移植專章對硬膜外時機的說法：</strong></p>
+<ul>
+<li>硬膜外可術前放（利於較早拔管），或術後確定無凝血異常再放 <a class="cite" href="#ref-S1">S1 p.780</a>。</li>
+<li>時間允許可術前放，或手術結束後放；預期很可能需 CPB 時是否放，仍有爭議；用過 CPB 或已有凝血異常，應等凝血檢查正常後再放 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>腰段或胸段硬膜外 narcotic 止痛效果好且鎮靜少 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>單側移植結束時可由外科放 paravertebral 導管，取代硬膜外 <a class="cite" href="#ref-S1">S1 p.780</a>。</li>
+<li>低劑量靜脈 ketamine 可能有助減少 opioid <a class="cite" href="#ref-S1">S1 p.780</a>。</li>
+<li>避免 NSAIDs：使用 calcineurin inhibitor 者腎功能不良風險增加 <a class="cite" href="#ref-S1">S1 p.780</a>。</li>
+</ul>
+<p>S1 與 K1 對時機的共同點：可術前或術後，<strong>用過 heparin / CPB / ECMO 或有凝血異常時，等凝血正常再放</strong>。本院要另訂的是：術前放者術中上 ECMO 時的處理、拔除時機<span class="tag todo">待確認</span>。</p></div><div class="sub" id="s11-3"><h3>11.3 寫本院 protocol 時要決定的事</h3><ul>
+<li>術前放 vs 術後放：取決於術中 heparin / ECMO 的可能性（對照第 7.4 節劑量）與本院區域麻醉抗凝指引<span class="tag todo">待確認</span>。</li>
+<li>不能放 TEA 時的替代：paravertebral、各類 fascial plane block、cryoanalgesia — 皆非 TGH 資料<span class="tag non">非 TGH</span><a class="cite" href="#ref-N1">N1</a><a class="cite" href="#ref-N4">N4</a>。</li>
+<li>術後拔除時機與抗凝重新開始的間隔<span class="tag todo">待確認</span>。</li>
+</ul></div></section>
+<section class="sec" id="s12"><h2><span class="n">12</span>手術結束與轉 ICU</h2><p>預設帶管回 ICU、在 ICU 早期拔管；在 OR 拔管可行但不建議常規 <a class="cite" href="#ref-C1">C1</a> 7.1。TGH 近年拔管時間中位數約 52–70 小時、ICU 約 6 天<span class="tag tgh">TGH</span><a class="cite" href="#ref-T17">T17</a>。</p><div class="sub" id="s12-1"><h3>12.1 關胸前後</h3><ul>
+<li>最後一次 TEE 評估血管吻合 <a class="cite" href="#ref-C1">C1</a> 5.15。</li>
+<li>移植肺明顯太大（size mismatch）：延遲關胸、利尿或做肺實質縮減 <a class="cite" href="#ref-C1">C1</a> 5.15。</li>
+</ul></div><div class="sub" id="s12-2"><h3>12.2 換管</h3><ul>
+<li>DLT 換單腔管時用 tube exchanger <a class="cite" href="#ref-C1">C1</a> 5.15。</li>
+<li>肺氣腫病人做單側移植、無法拔管者，可考慮留 DLT 做分側通氣（自體肺過度膨脹會壓迫移植肺）<a class="cite" href="#ref-C1">C1</a> 5.15。</li>
+</ul></div><div class="sub" id="s12-3"><h3>12.3 運送與 iNO</h3><ul>
+<li>運送到 ICU 過程中 iNO 不可中斷；只在資深人員在場時停用，最好白天 <a class="cite" href="#ref-C1">C1</a> 5.15。</li>
+</ul></div><div class="sub" id="s12-4"><h3>12.4 術後 ECMO</h3><ul>
+<li>是否延續取決於移植肺功能：只有低血氧 → 可轉 VV；肺高壓或嚴重心肌功能不良 → 維持 VA<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。</li>
+<li>術後 ECMO 因持續抗凝而增加出血風險；VA bridge-to-recovery 的 30 天死亡率高於 VV<span class="tag tgh">TGH</span><a class="cite" href="#ref-T5">T5</a>。</li>
+<li>TGH 近年術後 ECMO 率約 5–6%<span class="tag tgh">TGH</span><a class="cite" href="#ref-T17">T17</a>。</li>
+<li>AATS 共識：選定病人術後機械支持有益<span class="tag cons">共識·TGH 共著</span><a class="cite" href="#ref-C5">C5</a>；詳細 22 條見 ISHLT 2026 Part III <a class="cite" href="#ref-C4">C4</a>（僅讀到摘要）。</li>
+</ul></div><div class="sub" id="s12-5"><h3>12.5 交班給 ICU 的內容（建議結構）</h3><p>以下為依前述各節整理的交班項目，非 TGH 原文表單<span class="tag todo">待確認</span>：</p>
+<ul>
+<li>缺血時間（兩側各自）、供肺來源（EVLP / 10°C / 一般）。</li>
+<li>是否用過 ECMO / CPB、形式、時間、heparin 總量與最後 ACT。</li>
+<li>再灌流後的 P/F、通氣設定、是否在用 iNO。</li>
+<li>輸液、輸血、出血量、尿量、最後 ROTEM / 凝血。</li>
+<li>TEE 最後發現（RV、吻合）。</li>
+<li>止痛方式（硬膜外有無、管位、是否已給藥）。</li>
+</ul></div><div class="sub tb" id="s12-6"><h3>12.6 <span class="tag tb">教科書</span>拔管、分側通氣與術後合併症</h3><p><strong>在 OR 拔管：</strong> 可行，尤其單側移植；好處是避免正壓通氣與壓力傷害、減少肺外水、降低 PA 壓、減少血管活性藥、早下床復健；前提是短效麻醉藥、硬膜外止痛、術中無合併症 <a class="cite" href="#ref-S1">S1 p.780–781</a>。</p>
+<p class="conflict"><strong class="cf">不一致：OR 拔管。</strong> <a class="cite" href="#ref-C1">C1</a> 寫「可行但不建議常規」<a class="cite" href="#ref-C1">C1</a> 7.1；Slinger 寫「可行，尤其單側移植」並列出好處 <a class="cite" href="#ref-S1">S1 p.780</a>；Kaplan 寫正壓通氣至少維持數小時 <a class="cite" href="#ref-K1">K1 p.988</a>。TGH 近年拔管中位數約 52–70 小時 <a class="cite" href="#ref-T17">T17</a>。</p>
+<p><strong>帶管回 ICU：</strong> DLT 換單腔管，放鼻胃管以便早期經腸給免疫抑制藥；肺保護性通氣；預期長期通氣者考慮氣切 <a class="cite" href="#ref-S1">S1 p.781</a>。移植後纖毛功能暫時嚴重受損、最多持續一年，要積極抽痰 <a class="cite" href="#ref-K1">K1 p.984</a>。</p>
+<p><strong>肺氣腫單側移植後的獨立肺通氣（Kaplan）<a class="cite" href="#ref-K1">K1 p.988</a>：</strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>肺</th>
+<th>潮氣容積</th>
+<th>呼吸率</th>
+<th>PEEP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>移植肺</td>
+<td>8–10 mL/kg（「正常」）</td>
+<td>正常</td>
+<td>一開始 10 cmH2O，依 ABG 調整</td>
+</tr>
+<tr>
+<td>自體肺（肺氣腫）</td>
+<td>2–3 mL/kg</td>
+<td>2–4/min</td>
+<td>不加</td>
+</tr>
+</tbody>
+</table></div>
+<p>適用：OLV 時有過度膨脹、且刻意低通氣可改善者；術後 ICU 呼吸器在植入時就搬進 OR <a class="cite" href="#ref-K1">K1 p.988</a>。</p>
+<p class="conflict"><strong class="cf">不一致：移植肺潮氣容積。</strong> Kaplan 分側通氣對移植肺用 8–10 mL/kg <a class="cite" href="#ref-K1">K1 p.988</a>，但同章又寫再灌流後依 ARDSnet 用 6 mL/kg <a class="cite" href="#ref-K1">K1 p.987</a>；<a class="cite" href="#ref-C1">C1</a> 建議 &lt; 6 mL/kg PBW，且各階段不超過 8 mL/kg。<strong>建議本院不要照用 Kaplan 的 8–10 mL/kg</strong>，以較新的 <a class="cite" href="#ref-C1">C1</a> 為準。這是我的判斷，請科內決定。</p>
+<p><strong>術後合併症（麻醉要認得）：</strong></p>
+<ul>
+<li>早期：PGD、出血、吻合問題、感染、心律不整、腎衰竭、VTE；早期合併症會影響長期存活 <a class="cite" href="#ref-S1">S1 p.781</a>。</li>
+<li>肺靜脈阻塞：移植肺持續急性肺水腫；PA 吻合阻塞：再灌流後 PA 壓未下降 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+<li>非手術側氣胸、tension pneumopericardium、術後血胸、動態 RVOT 阻塞 <a class="cite" href="#ref-K1">K1 p.988</a>。</li>
+</ul></div></section>
+<section class="sec" id="s13"><h2><span class="n">13</span>特殊情況</h2><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>情況</th>
+<th>麻醉要點</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAH / IPAH</td>
+<td>預期 RV failure；完整監測、積極血管活性藥物、及時機械支持；預先上 ECMO 越來越常見。TGH 的 PAH 病人 30 天死亡率已降到 6%，但 IPAH 10 年存活率 42% 低於其他 PAH 的 70%</td>
+<td><a class="cite" href="#ref-C1">C1</a>；<span class="tag tgh">TGH</span><a class="cite" href="#ref-T10">T10</a></td>
+</tr>
+<tr>
+<td>PAH 術後 LV</td>
+<td>長期 RV 壓力負荷下，LV 舒張功能與 PGD 的關係是 TGH 關注議題</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T14">T14</a>（僅讀到標題）</td>
+</tr>
+<tr>
+<td>VV ECMO bridge</td>
+<td>可維持 VV；低血壓或 mPAP &gt; 40 mmHg 轉 central VA</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T4">T4</a></td>
+</tr>
+<tr>
+<td>CF</td>
+<td>先單腔管清痰再換 DLT；以 pH 為目標過度通氣；盡量避免 CPB；pleurodesis 史者出血風險高</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>CF 合併肝硬化</td>
+<td>TGH 有專文比較有無 CF 肝硬化的結果</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T28">T28</a>（僅讀到標題）</td>
+</tr>
+<tr>
+<td>二次移植</td>
+<td>多為 CLAD（92%）；呼吸器 8 vs 2 天、ICU 14 vs 4 天；預期沾黏與出血</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T11">T11</a></td>
+</tr>
+<tr>
+<td>Crossmatch 陽性（iTPE）</td>
+<td>術中血漿置換；大量輸血 OR 1.9，要多備血</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T9">T9</a></td>
+</tr>
+<tr>
+<td>EVLP 肺</td>
+<td>高風險供肺經 4 小時 EVLP 後移植，結果與一般肺相似；麻醉 / 重症應參與 EVLP 團隊</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T7">T7</a><a class="cite" href="#ref-T19">T19</a>；<a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>10°C 保存肺</td>
+<td>白天開刀、保存時間較長但 PGD3 未增加</td>
+<td><span class="tag tgh">TGH</span><a class="cite" href="#ref-T8">T8</a></td>
+</tr>
+<tr>
+<td>肺氣腫單側移植</td>
+<td>無法拔管時考慮留 DLT 分側通氣</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>Undersized graft</td>
+<td>潮氣容積依供者體型調整</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+<tr>
+<td>微初入性雙側前開胸</td>
+<td>需特別訓練；吻合完成前可容忍中度低血氧</td>
+<td><a class="cite" href="#ref-C1">C1</a></td>
+</tr>
+</tbody>
+</table></div><div class="sub tb" id="s13-1"><h3>13.1 <span class="tag tb">教科書</span>肺移植後病人再次接受麻醉 <a class="cite" href="#ref-M1">M1 p.1562–1563, 1568</a></h3><ul>
+<li>常因免疫抑制合併症（感染、腫瘤、腎衰竭）或移植合併症（支氣管狹窄）而需手術。</li>
+<li>術前看過去的 spirometry 與 DLCO，找出肺儲備低的病人；BOS（慢性排斥）影響超過一半存活 5 年以上的病人，是移植 1 年後的主要死因。</li>
+<li>多數可依常規麻醉；要維持免疫抑制、預防性抗生素。</li>
+<li>要用 DLT 或支氣管內插管時，先做支氣管鏡看吻合，再在纖維鏡引導下插管。</li>
+<li>肺氣腫病人做單側移植後：自體肺順應性高、移植肺正常或較低，但大部分血流到移植肺；正壓通氣可能使自體肺 dynamic hyperinflation、血行動力不穩，可能需要 DLT 分側通氣，降低自體肺的壓力與分鐘通氣量（與 <a class="cite" href="#ref-C1">C1</a> 一致）。</li>
+<li>單側移植後再開胸，列為胸腔手術用 ECMO 的潛在適應症（Box 49.22）。</li>
+<li>移植後支氣管塌陷可以 rigid bronchoscopy 放 silastic stent（Fig. 49.43）；介入性支氣管鏡常用於處理移植後呼吸道合併症 <a class="cite" href="#ref-M1">M1 p.1545–1546</a>。</li>
+</ul></div><div class="sub tb" id="s13-2"><h3>13.2 <span class="tag tb">教科書</span>其他特殊情況（Slinger、Kaplan）</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>情況</th>
+<th>麻醉要點</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>疾病別術中問題</td>
+<td>COPD/AATD：高齡合併 CAD、dynamic hyperinflation、「pulmonary tamponade」；CF：濃痰塞 DLT、難維持正常 CO2、胸腔小又多沾黏；ILD：高通氣壓使靜脈回流減少、繼發肺高壓、合併 scleroderma / RA；肺高壓：誘導時循環崩潰、RV failure（Table 47.4）</td>
+<td><a class="cite" href="#ref-S1">S1 p.779</a></td>
+</tr>
+<tr>
+<td>二次移植</td>
+<td>採用與初次列名相同標準；建議移除衰竭的移植肺；移植超過 2 年後再移植，結果優於 30 天內再移植</td>
+<td><a class="cite" href="#ref-S1">S1 p.776</a></td>
+</tr>
+<tr>
+<td>二次移植存活</td>
+<td>UNOS：1 年存活 66.3% vs 初次 83.8%；3 年 38.8% vs 63.2%</td>
+<td><a class="cite" href="#ref-K1">K1 p.981</a></td>
+</tr>
+<tr>
+<td>活體親屬肺葉移植</td>
+<td>雙側肺葉移植<strong>必須用 CPB</strong>：序貫 off-pump 會讓全部 RV 輸出量經過單一肺葉，肺水腫與再灌流損傷風險高</td>
+<td><a class="cite" href="#ref-K1">K1 p.989</a></td>
+</tr>
+<tr>
+<td>肺高壓移植後生理</td>
+<td>單側移植後，肺高壓疾病的血流幾乎全到移植肺，但只得到一半通氣；PA 壓在移植中大幅下降、RV 縮小</td>
+<td><a class="cite" href="#ref-K1">K1 p.984</a></td>
+</tr>
+<tr>
+<td>去神經肺</td>
+<td>去神經後支氣管反應可能變強；肺血管張力只由體液因子調節；endothelin 在移植後升高 2–3 倍、可持續一週</td>
+<td><a class="cite" href="#ref-K1">K1 p.984</a></td>
+</tr>
+<tr>
+<td>小兒</td>
+<td>Kaplan 有小兒肺移植一節，北榮若不做小兒可略過（本次未整理）</td>
+<td><a class="cite" href="#ref-K1">K1 p.989</a></td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="sec" id="s14"><h2><span class="n">14</span>北榮麻醉 protocol 骨架與 checklist</h2><p>建議北榮 protocol 依下列章節撰寫，每章對應本文件的節號；後面的「科內要決定的事」是 TGH 公開資料沒有給答案、需要和胸腔外科、體外循環、ICU 對齊的項目。</p><div class="sub" id="s14-1"><h3>14.1 Protocol 章節骨架</h3><ol>
+<li>目的與適用範圍（單側 / 雙側 / 二次移植 / 心肺聯合）</li>
+<li>術前麻醉評估與風險分層 → 第 2 節</li>
+<li>接到供肺通知後的流程與時間軸（含 EVLP、延長保存）→ 第 1 節</li>
+<li>OR 準備、監測、管路、藥物與血品 → 第 3 節</li>
+<li>誘導與呼吸道（含各疾病分群）→ 第 4 節</li>
+<li>TEE 各階段檢查表 → 第 5 節</li>
+<li>通氣策略與 OLV 低血氧處理 → 第 6 節</li>
+<li>ECMO / CPB 決策、插管與抗凝 → 第 7 節</li>
+<li>PA clamp 與 RV 處理 → 第 8 節</li>
+<li>再灌流與 PGD 預防 → 第 9 節</li>
+<li>輸液、輸血、凝血（含 massive transfusion）→ 第 10 節</li>
+<li>止痛 → 第 11 節</li>
+<li>手術結束、運送、交班 → 第 12 節</li>
+<li>特殊病人 → 第 13 節</li>
+<li>品質指標：PGD3（72 h）、術後 ECMO 率、拔管時間、72 h 仍插管率、輸血量（TGH 比較基準見 <a class="cite" href="#ref-T17">T17</a><a class="cite" href="#ref-T12">T12</a>）</li>
+</ol></div><div class="sub" id="s14-2"><h3>14.2 科內要決定的事（TGH 公開資料未給答案）</h3><ul>
+<li class="chk">誘導藥物與劑量的標準組合（各疾病分群）</li>
+<li class="chk">DLT 尺寸選擇規則、左 / 右 DLT 偏好</li>
+<li class="chk">引導前是否先放股動靜脈管路的適應症</li>
+<li class="chk">PAC 是否每例放、放置時機（誘導前 / 後）</li>
+<li class="chk">肺高壓病人是否誘導前先開 iNO，以及是否預先上 ECMO 的條件</li>
+<li class="chk">本院 ECMO 決策門檻（可以 <a class="cite" href="#ref-C1">C1</a> 5.8 的 P/F &lt; 80、PIP &gt; 35、PA 壓超過體壓為起點）與「誰可以喊」</li>
+<li class="chk">ECMO heparin 劑量與 ACT 目標（TGH：50–100 U/kg、ACT 160–180 s <a class="cite" href="#ref-T5">T5</a>）</li>
+<li class="chk">緊急插管的位置與分工（central vs peripheral）</li>
+<li class="chk">再灌流時 PA clamp 釋放的時間表與血壓目標（和外科共同訂）</li>
+<li class="chk">本院輸血流程：viscoelastic 機型、fibrinogen / PCC 可得性、tranexamic acid 劑量</li>
+<li class="chk">硬膜外：術前 / 術後放置、與 heparin / ECMO 的間隔、替代阻斷</li>
+<li class="chk">iNO 供應、運送設備與停用流程</li>
+<li class="chk">術中的 methylprednisolone 等免疫抑制藥給藥時機（和移植內科對齊）</li>
+<li class="chk">本院品質指標與定期檢討機制</li>
+</ul>
+<p><strong>教科書已提供部分答案的項目（仍需科內定案）：</strong></p>
+<ul>
+<li>誘導藥物與劑量 → 4.4、4.5（Kaplan 給了 etomidate 0.2–0.3 mg/kg、fentanyl ≤ 10 µg/kg 的 RSI 劑量）</li>
+<li>DLT 左右 → 4.5（肺移植專章兩本都主張左側）</li>
+<li>誘導前股動靜脈管路 / 插管 → 3.5</li>
+<li>PAC 放置時機、頸靜脈左右 → 3.5</li>
+<li>再灌流步驟與時間 → 9.1a（5–10 分鐘、FiO2 &lt; 40%）</li>
+<li>肺靜脈吻合標準 → 5.1</li>
+<li>硬膜外時機 → 11</li>
+</ul></div><div class="sub" id="s14-3"><h3>14.3 下一步取得資料</h3><ul>
+<li>透過圖書館取得 <a class="cite" href="#ref-T1">T1</a>、<a class="cite" href="#ref-T2">T2</a>、<a class="cite" href="#ref-C1">C1</a>–<a class="cite" href="#ref-C6">C6</a> 全文後交叉核對。</li>
+<li>若有管道，直接向 TGH 麻醉科（如 Slinger、McRae、Moreno Garijo 等作者群）索取院內 protocol 或安排參訪。</li>
+</ul></div></section>
+<section class="sec" id="s15"><h2><span class="n">15</span>參考文獻</h2><p>文獻由 PubMed 檢索取得。「閱讀程度」標示本次實際讀到的內容：全文 / 摘要 / 僅標題。僅標題者，本文件只引用其主題，不引用其細節。</p><div class="sub" id="s15-1"><h3>15.1 TGH / Toronto 文獻</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>代碼</th>
+<th>文獻</th>
+<th>閱讀程度</th>
+</tr>
+</thead>
+<tbody>
+<tr id="ref-T1"><td><b>T1</b></td>
+<td>Sellers D, et al. The Evolution of Anesthesia for Lung Transplantation. J Cardiothorac Vasc Anesth 2017. PMID 28216199. <a href="https://doi.org/10.1053/j.jvca.2016.11.034" rel="noopener" target="_blank">DOI</a></td>
+<td>僅標題（付費）</td>
+</tr>
+<tr id="ref-T2"><td><b>T2</b></td>
+<td>Moreno Garijo J, et al. The Evolving Role of ECMO in Lung Transplantation: Implications for Anesthetic Management. J Cardiothorac Vasc Anesth 2019. PMID 30455142. <a href="https://doi.org/10.1053/j.jvca.2018.10.007" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T3"><td><b>T3</b></td>
+<td>Machuca TN, et al. Outcomes of intraoperative ECMO versus CPB for lung transplantation. J Thorac Cardiovasc Surg 2015. PMID 25583107. <a href="https://doi.org/10.1016/j.jtcvs.2014.11.039" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T4"><td><b>T4</b></td>
+<td>Hashimoto K, et al. Intraoperative extracorporeal support during lung transplantation in patients bridged with VV ECMO. J Heart Lung Transplant 2018. PMID 30193763. <a href="https://doi.org/10.1016/j.healun.2018.07.003" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T5"><td><b>T5</b></td>
+<td>McRae K, de Perrot M. Principles and indications of extracorporeal life support in general thoracic surgery. J Thorac Dis 2018. PMID 29744220. <a href="https://doi.org/10.21037/jtd.2018.03.116" rel="noopener" target="_blank">DOI</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5934120" rel="noopener" target="_blank">PMC 全文</a></td>
+<td>全文</td>
+</tr>
+<tr id="ref-T6"><td><b>T6</b></td>
+<td>Meade MO, et al. A randomized trial of inhaled nitric oxide to prevent ischemia-reperfusion injury after lung transplantation. Am J Respir Crit Care Med 2003. PMID 12770854. <a href="https://doi.org/10.1164/rccm.2203034" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T7"><td><b>T7</b></td>
+<td>Cypel M, et al. Normothermic ex vivo lung perfusion in clinical lung transplantation. N Engl J Med 2011. PMID 21488765. <a href="https://doi.org/10.1056/NEJMoa1014597" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T8"><td><b>T8</b></td>
+<td>Ali A, et al. Extension of Cold Static Donor Lung Preservation at 10°C. NEJM Evid 2023. PMID 38320127. <a href="https://doi.org/10.1056/EVIDoa2300008" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T9"><td><b>T9</b></td>
+<td>Saddoughi SA, et al. Impact of intraoperative therapeutic plasma exchange on bleeding in lung transplantation. J Heart Lung Transplant 2024. PMID 37813131. <a href="https://doi.org/10.1016/j.healun.2023.10.003" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T10"><td><b>T10</b></td>
+<td>de Perrot M, et al. Outcome of patients with PAH referred for lung transplantation: a 14-year single-center experience. J Thorac Cardiovasc Surg 2012. PMID 22306224. <a href="https://doi.org/10.1016/j.jtcvs.2011.08.055" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T11"><td><b>T11</b></td>
+<td>Halloran K, et al. Comprehensive outcomes after lung retransplantation: a single-center review. Clin Transplant 2018. PMID 29754418. <a href="https://doi.org/10.1111/ctr.13281" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T12"><td><b>T12</b></td>
+<td>Aversa M, et al. Prolonged invasive mechanical ventilation and survival after lung transplantation among recipients with PGD (LTOG). Clin Transplant 2026. PMID 41532276. <a href="https://doi.org/10.1111/ctr.70447" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要（多中心，Toronto 作者主導）</td>
+</tr>
+<tr id="ref-T13"><td><b>T13</b></td>
+<td>Granton J, Moric J. Pulmonary vasodilators — treating the right ventricle. Anesthesiol Clin 2008. PMID 18456218. <a href="https://doi.org/10.1016/j.anclin.2008.01.010" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T14"><td><b>T14</b></td>
+<td>de Perrot M, McRae K. Left ventricular lusitropy and primary graft dysfunction in lung transplantation. J Heart Lung Transplant 2019. PMID 30982738. <a href="https://doi.org/10.1016/j.healun.2019.03.013" rel="noopener" target="_blank">DOI</a></td>
+<td>僅標題</td>
+</tr>
+<tr id="ref-T16"><td><b>T16</b></td>
+<td>Shum S, et al. A clinical comparison of 2 bronchial blockers versus double-lumen tubes for one-lung ventilation. J Cardiothorac Vasc Anesth 2023. PMID 37684137. <a href="https://doi.org/10.1053/j.jvca.2023.08.125" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T17"><td><b>T17</b></td>
+<td>Gil-Barturen M, et al. The effect of a 2-surgeon review system on donor offers in lung transplantation at a high-volume center. J Thorac Cardiovasc Surg 2026. PMID 42680010. <a href="https://doi.org/10.1016/j.jtcvs.2026.08.025" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T18"><td><b>T18</b></td>
+<td>Ohsumi A, et al. Sevoflurane attenuates ischemia-reperfusion injury in a rat lung transplantation model. Ann Thorac Surg 2017. PMID 28190546. <a href="https://doi.org/10.1016/j.athoracsur.2016.10.062" rel="noopener" target="_blank">DOI</a></td>
+<td>僅標題</td>
+</tr>
+<tr id="ref-T19"><td><b>T19</b></td>
+<td>Moreno Garijo J, Roscoe A. Ex-vivo lung perfusion. Curr Opin Anaesthesiol 2020. PMID 31688085. <a href="https://doi.org/10.1097/ACO.0000000000000804" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T21"><td><b>T21</b></td>
+<td>Nasir BS, et al. Randomized trial of routine versus on-demand intraoperative ECMO in lung transplantation: a feasibility study. J Heart Lung Transplant 2024. PMID 38423414. <a href="https://doi.org/10.1016/j.healun.2024.02.1454" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要（非 TGH 主導，Cypel 共著）</td>
+</tr>
+<tr id="ref-T22"><td><b>T22</b></td>
+<td>McRae K. Con: lung transplantation should not be routinely performed with cardiopulmonary bypass. J Cardiothorac Vasc Anesth 2000. PMID 11139122. <a href="https://doi.org/10.1053/jcan.2000.18601" rel="noopener" target="_blank">DOI</a></td>
+<td>僅標題</td>
+</tr>
+<tr id="ref-T23"><td><b>T23</b></td>
+<td>Machuca TN, Cypel M, Keshavjee S. CPB and ECLS for emergent intraoperative thoracic situations. Thorac Surg Clin 2015. PMID 26210928. <a href="https://doi.org/10.1016/j.thorsurg.2015.04.012" rel="noopener" target="_blank">DOI</a></td>
+<td>僅標題</td>
+</tr>
+<tr id="ref-T24"><td><b>T24</b></td>
+<td>McRae KM. Pulmonary transplantation. Curr Opin Anaesthesiol 2000. PMID 17016280. <a href="https://doi.org/10.1097/00001503-200002000-00009" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T25"><td><b>T25</b></td>
+<td>Hashimoto K, et al. Circulating cell death biomarkers may predict survival in human lung transplantation. Am J Respir Crit Care Med 2016. PMID 26796350. <a href="https://doi.org/10.1164/rccm.201510-2115OC" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-T26"><td><b>T26</b></td>
+<td>Syrett AJ, Huang A. Transfusion and PGD after lung transplantation: all about the ratio? J Cardiothorac Vasc Anesth 2020. PMID 32782190. <a href="https://doi.org/10.1053/j.jvca.2020.07.012" rel="noopener" target="_blank">DOI</a></td>
+<td>僅標題</td>
+</tr>
+<tr id="ref-T28"><td><b>T28</b></td>
+<td>Nash EF, et al. Outcomes of patients with CF undergoing lung transplantation with and without CF-associated liver cirrhosis. Clin Transplant 2012. PMID 21272072. <a href="https://doi.org/10.1111/j.1399-0012.2010.01395.x" rel="noopener" target="_blank">DOI</a></td>
+<td>僅標題</td>
+</tr>
+</tbody>
+</table></div></div><div class="sub" id="s15-2"><h3>15.2 國際共識</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>代碼</th>
+<th>文獻</th>
+<th>TGH 作者</th>
+<th>閱讀程度</th>
+</tr>
+</thead>
+<tbody>
+<tr id="ref-C1"><td><b>C1</b></td>
+<td>Marczin N, et al. International consensus recommendations for anesthetic and intensive care management of lung transplantation (EACTAIC/SCA/ISHLT/ESOT/ESTS/AST). J Heart Lung Transplant 2021;40:1327–1348. PMID 34732281. <a href="https://doi.org/10.1016/j.healun.2021.07.012" rel="noopener" target="_blank">DOI</a> · <a href="https://lirias.kuleuven.be/retrieve/638406" rel="noopener" target="_blank">開放典藏全文</a></td>
+<td>Slinger P</td>
+<td>全文（術前、術中、止痛、拔管節）；ICU 節未讀完。本文件為意譯，引用前請對照原文</td>
+</tr>
+<tr id="ref-C2"><td><b>C2</b></td>
+<td>Reed AK, et al. ISHLT Consensus Statement on the Perioperative use of ECLS in Lung Transplantation: Part I. J Heart Lung Transplant 2026. PMID 41105058. <a href="https://doi.org/10.1016/j.healun.2025.07.033" rel="noopener" target="_blank">DOI</a></td>
+<td>Cypel M</td>
+<td>摘要</td>
+</tr>
+<tr id="ref-C3"><td><b>C3</b></td>
+<td>Martin AK, et al. Same series, Part II: Intraoperative Considerations. J Heart Lung Transplant 2026. PMID 39453286. <a href="https://doi.org/10.1016/j.healun.2024.08.027" rel="noopener" target="_blank">DOI</a></td>
+<td>Cypel M</td>
+<td>摘要</td>
+</tr>
+<tr id="ref-C4"><td><b>C4</b></td>
+<td>Martin AK, et al. Same series, Part III: Postoperative Considerations. J Heart Lung Transplant 2026. PMID 40455186. <a href="https://doi.org/10.1016/j.healun.2025.03.004" rel="noopener" target="_blank">DOI</a></td>
+<td>Cypel M</td>
+<td>摘要</td>
+</tr>
+<tr id="ref-C5"><td><b>C5</b></td>
+<td>Hartwig M, et al. AATS 2022 Expert Consensus Document: The use of mechanical circulatory support in lung transplantation. J Thorac Cardiovasc Surg 2023. PMID 36517135. <a href="https://doi.org/10.1016/j.jtcvs.2022.06.024" rel="noopener" target="_blank">DOI</a></td>
+<td>Cypel M</td>
+<td>摘要</td>
+</tr>
+<tr id="ref-C6"><td><b>C6</b></td>
+<td>Snell GI, et al. ISHLT Working Group on Primary Lung Graft Dysfunction, part I: Definition and grading — 2016. J Heart Lung Transplant 2017;36:1097–1103. PMID 28942784. <a href="https://doi.org/10.1016/j.healun.2017.07.021" rel="noopener" target="_blank">DOI</a></td>
+<td>無</td>
+<td>僅書目</td>
+</tr>
+</tbody>
+</table></div></div><div class="sub" id="s15-3"><h3>15.3 非 TGH</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>代碼</th>
+<th>文獻</th>
+<th>閱讀程度</th>
+</tr>
+</thead>
+<tbody>
+<tr id="ref-N1"><td><b>N1</b></td>
+<td>Isaza E, et al. Intercostal nerve cryoanalgesia versus thoracic epidural analgesia in lung transplantation. Pain Ther 2023. PMID 36274081. <a href="https://doi.org/10.1007/s40122-022-00448-z" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-N2"><td><b>N2</b></td>
+<td>Pottecher J, et al. Does thoracic epidural analgesia improve outcome after lung transplantation? Interact Cardiovasc Thorac Surg 2011. PMID 20937664. <a href="https://doi.org/10.1510/icvts.2010.241489" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+<tr id="ref-N3"><td><b>N3</b></td>
+<td>OpenAnesthesia. <a href="https://www.openanesthesia.org/keywords/lung-transplantation-anesthetic-implications/" rel="noopener" target="_blank">Lung transplantation: anesthetic implications</a></td>
+<td>網頁摘錄</td>
+</tr>
+<tr id="ref-N4"><td><b>N4</b></td>
+<td>Lobo C, Tufegdzic B. Postoperative pain management after thoracic transplantations. Curr Opin Anaesthesiol 2024. PMID 39087400. <a href="https://doi.org/10.1097/ACO.0000000000001418" rel="noopener" target="_blank">DOI</a></td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table></div></div><div class="sub" id="s15-4"><h3>15.4 延伸閱讀（TGH 作者，本文未引用細節）</h3><ul>
+<li>Slinger P. Donor lung management. Minerva Anestesiol 2018. PMID 29027779. <a href="https://doi.org/10.23736/S0375-9393.17.12411-9" rel="noopener" target="_blank">DOI</a></li>
+<li>Tomasi R, … Slinger P, et al. Intraoperative anesthetic management of lung transplantation: center-specific practices and geographic and center size differences. J Cardiothorac Vasc Anesth 2018. PMID 29174123. <a href="https://doi.org/10.1053/j.jvca.2017.05.025" rel="noopener" target="_blank">DOI</a></li>
+<li>UHN 新聞稿：<a href="https://www.uhn.ca/Corporate/News/Pages/UHN_researchers_publish_groundbreaking_clinical_trial_in_lung_transplantation.aspx" rel="noopener" target="_blank">10°C 保存臨床試驗</a></li>
+</ul></div><div class="sub" id="s15-5"><h3>15.5 教科書</h3><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>代碼</th>
+<th>文獻</th>
+<th>本文件使用的頁碼</th>
+<th>閱讀程度</th>
+</tr>
+</thead>
+<tbody>
+<tr id="ref-M1"><td><b>M1</b></td>
+<td>Slinger P, Campos J. Chapter 49: Anesthesia for Thoracic Surgery. <em>Miller's Anesthesia</em>（Elsevier）。<strong>第 10 版（使用者確認），pp.1505–1584</strong></td>
+<td>p.1505（Key points）、p.1510–1511（肺高壓）、p.1513–1514（COPD）、p.1521（TEE）、p.1526（右側 DLT）、p.1538–1541（OLV）、p.1549（切口）、p.1561–1563（肺移植）、p.1568（ECMO）、p.1571–1572（止痛）</td>
+<td>全章文字已讀；肺移植專節只有約 2 頁</td>
+</tr>
+</tbody>
+</table></div>
+<p>M1 本身引用的肺移植文獻（供追蹤）：ref 292 Trulock 2007、ref 293 Machuca 2015（即本文件 <a class="cite" href="#ref-T3">T3</a>）、ref 294 Robinson 1994（CF 通氣）、ref 295 Haddow 1999、ref 296 Cheng（Slinger 編《Principles and Practice of Anesthesia for Thoracic Surgery》第 2 版，2019）。</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>代碼</th>
+<th>文獻</th>
+<th>本文件使用的頁碼</th>
+<th>閱讀程度</th>
+</tr>
+</thead>
+<tbody>
+<tr id="ref-S1"><td><b>S1</b></td>
+<td>Roscoe A, Klinger RY. Chapter 47: Lung Transplantation. In: Slinger P, ed. <em>Principles and Practice of Anesthesia for Thoracic Surgery</em>, 2nd ed. Springer; 2019:773–789. <a href="https://doi.org/10.1007/978-3-030-00859-8_47" rel="noopener" target="_blank">DOI</a>。作者機構：Papworth Hospital（英國）、Duke University（美國）；編者 Slinger 為 TGH</td>
+<td>pp.773–785</td>
+<td>全章已讀（含 clinical case discussion）</td>
+</tr>
+<tr id="ref-K1"><td><b>K1</b></td>
+<td>Murray AW, Quinlan JJ, Blasiole B, Adams P. Chapter 25: Anesthesia for Heart, Lung, and Heart-Lung Transplantation. <em>Kaplan's Cardiac Anesthesia</em>。<strong>第 7 版（使用者確認）；內文資料最新至 2015 年，是本文件最舊的來源</strong></td>
+<td>pp.974（Key points）、981–989（肺移植）</td>
+<td>肺移植部分已讀；心臟移植部分未用</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>教科書年代提醒：</strong> S1（2019）與 K1（資料至 2015）都早於 TGH 後續的 ECMO、10°C 保存、ISHLT 2026 ECLS 共識。兩者不一致時，較新的 TGH 文獻與共識一般較能代表現行做法。</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>代碼</th>
+<th>文獻</th>
+<th>本文件使用的頁碼</th>
+<th>閱讀程度</th>
+</tr>
+</thead>
+<tbody>
+<tr id="ref-S2"><td><b>S2</b></td>
+<td>Meineri M. Chapter 30: Intraoperative Transesophageal Echocardiography for Thoracic Surgery. In: Slinger P, ed. <em>Principles and Practice of Anesthesia for Thoracic Surgery</em>, 2nd ed. Springer; 2019. <a href="https://doi.org/10.1007/978-3-030-00859-8_30" rel="noopener" target="_blank">DOI</a>。<strong>作者機構：TGH 麻醉科</strong></td>
+<td>p.483–484、492、495–498、501</td>
+<td>全章已讀；本文件只用肺移植與 RV 評估部分</td>
+</tr>
+</tbody>
+</table></div></div></section>
+<p class="empty hidden" id="empty">沒有符合的段落。</p>
+</main>
+<footer>本頁由文件版筆記轉成，內容以文件版為準。所有數字均照原文，寫入本院 protocol 前請對照原始文獻。</footer>
+<button class="totop" id="top" type="button" aria-label="回到頂端">↑</button>
+<script>
+{
+const label=()=>{for(const t of document.querySelectorAll('table.stack')){const hs=[...t.rows[0].cells].map(c=>c.textContent.trim());for(const r of [...t.rows].slice(1)){let i=0;for(const c of r.cells){if(!c.dataset.l)c.dataset.l=hs[i]||'';i+=c.colSpan}}}};
+label();
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),empty=document.getElementById('empty');
+const secs=[...document.querySelectorAll('.sec')];
+const orig=new Map();
+const unmark=()=>{for(const [el,h] of orig)el.innerHTML=h;orig.clear()};
+const markIn=(el,term)=>{if(!orig.has(el))orig.set(el,el.innerHTML);const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);const lt=term.toLowerCase();for(const n of ns){if(n.parentElement.closest('svg'))continue;const v=n.nodeValue,i=v.toLowerCase().indexOf(lt);if(i<0)continue;const m=document.createElement('mark');const r=n.splitText(i);r.splitText(term.length);m.textContent=r.nodeValue;r.replaceWith(m)}};
+const run=()=>{unmark();const t=q.value.trim();let hits=0;
+for(const s of secs){const subs=[...s.querySelectorAll('.sub')];
+if(!t){s.classList.remove('hidden');subs.forEach(x=>x.classList.remove('hidden'));continue}
+const lt=t.toLowerCase();let any=false;
+const intro=[...s.children].filter(c=>!c.classList.contains('sub'));
+const introHit=intro.some(c=>c.textContent.toLowerCase().includes(lt));
+for(const x of subs){const h=x.textContent.toLowerCase().includes(lt);x.classList.toggle('hidden',!h);if(h){any=true;hits++;markIn(x,t)}}
+if(introHit){any=true;hits++;intro.forEach(c=>{if(c.tagName!=='H2')c.classList.remove('hidden');if(c.textContent.toLowerCase().includes(lt))markIn(c,t)})}
+else intro.forEach(c=>{if(c.tagName!=='H2')c.classList.add('hidden')});
+s.classList.toggle('hidden',!any)}
+if(!t)secs.forEach(s=>[...s.children].forEach(c=>c.classList.remove('hidden')));
+cnt.textContent=t?hits+' 段':'';empty.classList.toggle('hidden',!t||hits>0)};
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,180)});
+document.getElementById('clr').addEventListener('click',()=>{q.value='';run();q.focus()});
+document.getElementById('top').addEventListener('click',()=>window.scrollTo({top:0}));
+document.querySelectorAll('.strip .cite').forEach(c=>c.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const el=document.getElementById('ref-'+c.textContent.trim());if(el){q.value='';run();el.scrollIntoView();location.hash='ref-'+c.textContent.trim()}}));
+document.addEventListener('click',e=>{const a=e.target.closest('a.cite');if(a&&q.value){q.value='';run();const id=a.getAttribute('href').slice(1);setTimeout(()=>document.getElementById(id)?.scrollIntoView(),0)}});
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));const on=links.find(l=>l.classList.contains('on'));on&&on.scrollIntoView({block:'nearest',inline:'center'})}}},{rootMargin:'-130px 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
